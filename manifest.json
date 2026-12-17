@@ -2,8 +2,8 @@
   "name": "Lojilingo - Lojistik İngilizcesi Akademi",
   "short_name": "Lojilingo",
   "description": "Profesyonel Lojistik İngilizcesi, Kelime tekrarları, Bulmaca ve Sınav Gümrük Yazışmaları ve Yapay Zeka Destekli Konuşma Akademisi",
-  "id": "https://serhat.ai.studio/?source=pwa",
-  "start_url": "https://serhat.ai.studio/?source=pwa",
+  "id": "https://lojilngo.onrender.com//?source=pwa",
+  "start_url": "https://lojilngo.onrender.com//?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "window-controls-overlay"],
@@ -13,19 +13,19 @@
   "categories": ["education", "business", "productivity"],
   "icons": [
     {
-      "src": "https://serhat.ai.studio/pwa-192x192.png",
+      "src": "https://lojilngo.onrender.com//pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://serhat.ai.studio/pwa-512x512.png",
+      "src": "https://lojilngo.onrender.com//pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://serhat.ai.studio/maskable-icon-512x512.png",
+      "src": "https://lojilngo.onrender.com//maskable-icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,15 +36,15 @@
       "name": "Konuşma Simülatörü",
       "short_name": "Simülatör",
       "description": "Sesli Yapay Zeka Konuşma Pratiği",
-      "url": "https://serhat.ai.studio/#interaktif-sim",
-      "icons": [{ "src": "https://serhat.ai.studio/pwa-192x192.png", "sizes": "192x192" }]
+      "url": "https://lojilngo.onrender.com//#interaktif-sim",
+      "icons": [{ "src": "https://lojilngo.onrender.com//pwa-192x192.png", "sizes": "192x192" }]
     },
     {
       "name": "Kelime Kartları",
       "short_name": "Kelimeler",
       "description": "SM-2 Akıllı Lojistik Kelimeleri",
-      "url": "https://serhat.ai.studio/#faydalar",
-      "icons": [{ "src": "https://serhat.ai.studio/pwa-192x192.png", "sizes": "192x192" }]
+      "url": "https://lojilngo.onrender.com//#faydalar",
+      "icons": [{ "src": "https://lojilngo.onrender.com//pwa-192x192.png", "sizes": "192x192" }]
     }
   ]
 }
