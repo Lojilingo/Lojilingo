@@ -1,7 +1,7 @@
 {
   "name": "Lojilingo - Lojistik İngilizcesi Akademisi",
   "short_name": "Lojilingo",
-  "description": "Profesyonel Lojistik İngilizcesi, SM-2 Kelime Tekrarları, Sesli Hikayeler, Gümrük Yazışmaları ve Yapay Zeka Destekli Konuşma Simülatörü",
+  "description": "Lojistik, gümrük ve dış ticaret sektörü için eğitim amaçlı geliştirilmiş; yeni mezunlardan saha profesyonellerine kadar SM-2 kelime kartları, 89 sesli hikaye, e-posta pratiği ve yapay zeka konuşma simülatörü sunan akademi.",
   "id": "/Lojilingo/",
   "start_url": "/Lojilingo/?source=pwa",
   "scope": "/Lojilingo/",
@@ -34,10 +34,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Arayüz Simülatörü",
-      "short_name": "Simülatör",
-      "description": "Sesli Yapay Zeka Konuşma Pratiği Önizleme",
-      "url": "/Lojilingo/#interaktif-sim",
+      "name": "Modülleri İncele",
+      "short_name": "Modüller",
+      "description": "9 Lojistik İngilizcesi Eğitim Modülü",
+      "url": "/Lojilingo/#moduller",
       "icons": [
         {
           "src": "https://lojilngo.onrender.com/pwa-192x192.png",
@@ -47,10 +47,10 @@
       ]
     },
     {
-      "name": "Eğitim Modülleri",
-      "short_name": "Modüller",
-      "description": "SM-2 Kelime Kartları ve Lojistik Modülleri",
-      "url": "/Lojilingo/#faydalar",
+      "name": "İnteraktif Önizleme",
+      "short_name": "Simülatör",
+      "description": "Pano, Kelimeler, Hikaye ve Sesli Simülatör",
+      "url": "/Lojilingo/#interaktif-sim",
       "icons": [
         {
           "src": "https://lojilngo.onrender.com/pwa-192x192.png",
