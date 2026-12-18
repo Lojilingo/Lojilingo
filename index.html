@@ -9,7 +9,7 @@
     <meta name="description" content="Lojistik sektörü için eğitim amaçlı geliştirilen Lojilingo; yeni mezunlar için temelden, profesyoneller için üst seviye alıştırmalara kadar 9 modül, 89 sesli hikaye ve yapay zeka konuşma simülatörü sunar.">
     <meta name="keywords" content="lojistik ingilizcesi, lojistik eğitim platformu, gümrük ingilizcesi, dış ticaret ingilizcesi, yeni mezun lojistik, profesyonel lojistik ingilizcesi, demurrage, incoterms 2020, cmr belgesi, konşimento, yapay zeka konuşma simülatörü, sm-2 kelime kartları, sesli ingilizce hikayeler, lojilingo">
     <meta name="author" content="Lojilingo">
-    <meta name="theme-color" content="#f97316">
+    <meta name="theme-color" content="#09090b">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -46,31 +46,46 @@
     <meta name="twitter:description" content="Lojistik öğrencileri, yeni mezunlar ve deneyimli sektör profesyonelleri için 9 modüllü, yapay zeka destekli eğitim platformu.">
     <meta name="twitter:image" content="https://lojilngo.onrender.com/pwa-512x512.png">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Plus Jakarta Sans + DM Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['DM Sans', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        neutral: {
-                            850: '#1f1f23',
-                            900: '#121214',
+                        obsidian: {
                             950: '#09090b',
+                            900: '#111114',
+                            850: '#18181b',
+                            800: '#27272a',
                         }
                     }
                 }
             }
         }
+    </script>
+
+    <!-- Prevent theme flash -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('lojilingo_showcase_theme');
+                if (saved === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
     </script>
 
     <!-- SCHEMA.ORG JSON-LD (Search & AI Overview Structured Data) -->
@@ -233,14 +248,6 @@
             },
             {
               "@type": "Question",
-              "name": "Lojilingo tamamen eğitim amaçlı mı ve ücretsiz kullanabilir miyim?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Evet, Lojilingo lojistik sektöründe mesleki yabancı dil yetkinliğini geliştirmek amacıyla hazırlanmış bir eğitim platformudur. Canlı uygulama adresinden saniyeler içinde kayıt olarak tüm eğitim modüllerini kullanabilirsiniz."
-              }
-            },
-            {
-              "@type": "Question",
               "name": "Telefonuma mobil uygulama gibi yükleyebilir miyim?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -286,53 +293,26 @@
     </script>
 
     <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; border: 2px solid #09090b; }
-        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
-
         .perspective-1000 { perspective: 1000px; }
         .preserve-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
+        .text-balance { text-wrap: balance; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
 
-        @keyframes custom-spin-slow {
+        @keyframes orbit-spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @keyframes custom-spin-y {
-            0% { transform: rotateY(0deg); }
-            100% { transform: rotateY(360deg); }
-        }
-        .animate-spin-slow { animation: custom-spin-slow 10s linear infinite; }
-        .animate-spin-y-continuous { animation: custom-spin-y 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        .animate-orbit { animation: orbit-spin 9s linear infinite; }
 
-        .neon-shadow-orange { box-shadow: 0 0 38px rgba(249, 115, 22, 0.14); }
-        .neon-shadow-emerald { box-shadow: 0 0 38px rgba(16, 185, 129, 0.12); }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-orbit { animation: none; }
+            * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
     </style>
 </head>
-<body class="bg-neutral-950 text-zinc-100 font-sans min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden">
-
-    <!-- PWA Install / Quick App Bar -->
-    <div id="pwa-install-banner" class="bg-zinc-950 border-b border-zinc-800 px-4 py-2.5 flex items-center justify-between z-40 shadow-xl w-full">
-        <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center shrink-0 shadow-inner">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-            </div>
-            <div class="flex flex-col min-w-0">
-                <span class="font-black text-xs sm:text-sm tracking-tight text-white truncate">Lojilingo Mobil &amp; Web Akademi</span>
-                <span class="text-[10px] text-zinc-400 font-medium leading-tight truncate">Lojistik sektörü için eğitim amaçlı uygulama — ücretsiz deneyin.</span>
-            </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-            <button id="pwa-install-btn" class="px-3.5 py-2 bg-orange-600 hover:bg-orange-500 text-white font-black text-xs rounded-xl transition-all shadow-md shrink-0 border border-orange-500/50">
-                Uygulamayı Aç
-            </button>
-            <button id="pwa-close-btn" aria-label="Bildirimi kapat" class="p-1.5 text-zinc-500 hover:text-zinc-300 transition-colors shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-    </div>
+<body class="bg-white dark:bg-obsidian-950 text-zinc-950 dark:text-zinc-100 font-sans min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden transition-colors duration-200">
 
     <!-- SCREEN READER & AI SEMANTIC CONTEXT -->
     <section id="ai-grounding-context" class="sr-only" aria-hidden="false" aria-label="Lojilingo Platform Özeti">
@@ -345,544 +325,501 @@
         </ul>
     </section>
 
-    <!-- HEADER -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-neutral-950/85 border-b border-zinc-900 py-3.5 px-4 md:px-8" role="banner">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <a href="https://lojilingo.github.io/Lojilingo/" class="flex items-center gap-3 group select-none" aria-label="Lojilingo Ana Sayfası">
-                <div class="relative w-10 h-10 flex items-center justify-center">
-                    <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-spin-slow filter drop-shadow-[0_0_8px_rgba(249,115,22,0.6)]">
-                        <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.06)" stroke-width="4.5" fill="none" />
-                        <circle cx="50" cy="50" r="42" stroke="url(#logoNeonGradient)" stroke-width="4.5" stroke-dasharray="80 140" stroke-linecap="round" fill="none" />
+    <!-- TOP BAR CONTRACT: 3 Zones (Wordmark | 4 Nav Links | 1 Primary CTA) -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-obsidian-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80" role="banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+            <!-- Zone 1: Clean single-line Brand Wordmark -->
+            <a href="https://lojilingo.github.io/Lojilingo/" class="flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg" aria-label="Lojilingo Ana Sayfası">
+                <span class="relative w-7 h-7 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" class="w-full h-full animate-orbit">
+                        <circle cx="50" cy="50" r="42" stroke="currentColor" class="text-zinc-200 dark:text-zinc-800" stroke-width="6" fill="none" />
+                        <circle cx="50" cy="50" r="42" stroke="#f97316" stroke-width="6" stroke-dasharray="78 186" stroke-linecap="round" fill="none" />
                     </svg>
-                    <svg class="hidden">
-                        <defs>
-                            <linearGradient id="logoNeonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f97316" />
-                                <stop offset="50%" stop-color="#fbbf24" />
-                                <stop offset="100%" stop-color="#10b981" />
-                            </linearGradient>
-                        </defs>
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 absolute text-zinc-950 dark:text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
                     </svg>
-                    <div class="absolute w-5.5 h-5.5 flex items-center justify-center z-10 animate-spin-y-continuous" style="transform-style: preserve-3d; backface-visibility: visible;">
-                        <svg viewBox="0 0 100 100" class="w-full h-full text-orange-500" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20,60 L80,60 L70,80 L30,80 Z" fill="rgba(249,115,22,0.15)" />
-                            <line x1="50" y1="20" x2="50" y2="60" />
-                            <path d="M35,35 L50,20 L65,35" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="flex flex-col">
-                    <span class="text-lg font-black tracking-tight leading-none text-white">
-                        Loji<span class="text-orange-500 group-hover:text-emerald-400 transition-colors">lingo</span>
-                    </span>
-                    <span class="text-[9px] text-zinc-500 tracking-widest font-mono uppercase font-bold mt-1">Lojistik Eğitim Akademisi</span>
-                </div>
+                </span>
+                <span class="font-display text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white">
+                    Loji<span class="text-orange-500">lingo</span>
+                </span>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-7 text-[10.5px] font-bold uppercase tracking-widest text-zinc-400" role="navigation" aria-label="Ana Menü">
-                <a href="#hedef-kitle" class="hover:text-white transition-colors">Kimler İçin?</a>
-                <a href="#moduller" class="hover:text-white transition-colors">9 Modül</a>
-                <a href="#interaktif-sim" class="hover:text-white transition-colors">Canlı Önizleme</a>
-                <a href="#nasil-calisir" class="hover:text-white transition-colors">Eğitim Akışı</a>
-                <a href="#sss" class="hover:text-white transition-colors">SSS</a>
+            <!-- Zone 2: 4 Clean Single-Line Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="navigation" aria-label="Ana Menü">
+                <a href="#hedef-kitle" class="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Kimler İçin</a>
+                <a href="#interaktif-sim" class="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Ekranlar</a>
+                <a href="#moduller" class="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Modüller</a>
+                <a href="#sss" class="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">SSS</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <!-- Zone 3: 1 Primary CTA -->
+            <div class="shrink-0">
                 <a href="https://lojilngo.onrender.com/?source=pwa"
-                   class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:brightness-110 text-white rounded-xl text-xs font-black shadow-[0_0_20px_rgba(249,115,22,0.35)] transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center text-center border border-orange-500/50 whitespace-nowrap">
-                    Uygulamaya Git →
+                   class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-orange-600 dark:hover:bg-orange-500 dark:hover:text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+                    Uygulamayı Aç
                 </a>
             </div>
         </div>
     </header>
 
-    <main id="main-content" role="main">
+    <main id="main-content" role="main" class="flex-1">
 
-        <!-- HERO SECTION -->
-        <section class="relative py-16 md:py-24 px-4 md:px-8 overflow-hidden border-b border-zinc-900/60">
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-orange-600/5 blur-[130px] rounded-full pointer-events-none -z-10 animate-pulse"></div>
-            <div class="absolute top-1/3 left-1/4 w-[350px] h-[350px] bg-emerald-500/5 blur-[110px] rounded-full pointer-events-none -z-10"></div>
+        <!-- SECTION 1: HERO + MULTI-DEVICE APP VISUAL SHOWCASE -->
+        <section class="py-12 sm:py-16 lg:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-            <div class="max-w-5xl mx-auto text-center space-y-7">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-950/40 border border-orange-500/25 text-orange-400 text-[10px] font-black uppercase tracking-widest shadow-[0_0_15px_rgba(249,115,22,0.1)]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping"></span>
-                    LOJİSTİK SEKTÖRÜNE ÖZEL EĞİTİM AMAÇLI İNGİLİZCE AKADEMİSİ
-                </div>
-
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
-                    Lojistikte İngilizceyi <br class="hidden sm:inline">
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400">
-                        Sektörün Gerçekleriyle Öğrenin
-                    </span>
-                </h1>
-
-                <p class="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed font-medium">
-                    Tamamen lojistik, dış ticaret ve gümrük operasyonları için <strong class="text-white">eğitim amaçlı</strong> tasarlanan Lojilingo;
-                    <span class="text-orange-400 font-semibold">yeni mezunlar ve kendini geliştirmek isteyenler</span> için sağlam bir başlangıç rehberi,
-                    <span class="text-emerald-400 font-semibold">deneyimli profesyoneller</span> içinse üst seviye kriz yönetimi ve yazışma laboratuvarıdır.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                    <a href="https://lojilngo.onrender.com/"
-                       class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-zinc-100 text-zinc-950 font-black rounded-2xl text-sm transition-all transform hover:scale-105 active:scale-95 shadow-[0_10px_30px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2">
-                        Ücretsiz Uygulamayı Başlat
-                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
-                    </a>
-                    <a href="#interaktif-sim"
-                       class="w-full sm:w-auto px-8 py-4 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 font-black rounded-2xl text-sm transition-all border border-zinc-800/80 flex items-center justify-center gap-2">
-                        Arayüzü Hemen Deneyimle
-                        <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path></svg>
-                    </a>
-                </div>
-
-                <!-- 4 Key Capabilities Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto pt-12 border-t border-zinc-900/60 text-center">
-                    <div class="bg-zinc-900/30 border border-zinc-900 rounded-2xl p-4 space-y-1">
-                        <div class="text-2xl sm:text-3xl font-black text-white">9 Modül</div>
-                        <div class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Uçtan Uca Eğitim</div>
-                    </div>
-                    <div class="bg-zinc-900/30 border border-zinc-900 rounded-2xl p-4 space-y-1">
-                        <div class="text-2xl sm:text-3xl font-black text-orange-500">89 Kitap</div>
-                        <div class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">4 Seviye Sesli Hikaye</div>
-                    </div>
-                    <div class="bg-zinc-900/30 border border-zinc-900 rounded-2xl p-4 space-y-1">
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">AI Koç</div>
-                        <div class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Sesli &amp; Yazılı Analiz</div>
-                    </div>
-                    <div class="bg-zinc-900/30 border border-zinc-900 rounded-2xl p-4 space-y-1">
-                        <div class="text-2xl sm:text-3xl font-black text-white">Mobil PWA</div>
-                        <div class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Telefonuna Kurulabilir</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TARGET AUDIENCE: YENİ MEZUNLAR & PROFESYONELLER -->
-        <section id="hedef-kitle" class="py-20 max-w-7xl mx-auto px-4 md:px-8 border-b border-zinc-900/60">
-            <div class="text-center mb-14 space-y-3">
-                <span class="text-[9px] font-black tracking-widest text-orange-400 bg-orange-950/40 border border-orange-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                    HER SEVİYEYE UYGUN MÜFREDAT
-                </span>
-                <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight">
-                    Yeni Başlayanlardan Sektör Profesyonellerine
-                </h2>
-                <p class="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-                    İster lojistik ve dış ticaret alanında kariyerine yeni hazırlanan bir mezun olun, ister sahada aktif çalışan bir uzman; seviyenize uygun alıştırmalarla doğrudan işinize yarayan İngilizceyi kazanın.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Track 1: Yeni Mezunlar & Kendini Geliştirmek İsteyenler -->
-                <div class="bg-gradient-to-br from-zinc-900/70 to-zinc-950 border border-orange-500/25 rounded-3xl p-7 sm:p-8 space-y-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-black uppercase tracking-widest">
-                            Başlangıç &amp; Gelişim Seviyesi
-                        </span>
-                        <span class="text-2xl">🎓</span>
-                    </div>
-                    <h3 class="text-2xl font-black text-white">Yeni Mezunlar, Öğrenciler &amp; Kendini Geliştirmek İsteyenler</h3>
-                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                        Lojistik, uluslararası ticaret ve gümrük bölümlerinden yeni mezun olanlar veya sektöre güçlü bir CV ile girmek isteyenler için sıfırdan yapılandırılmış pratik ortamı sunar.
-                    </p>
-                    <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-orange-400 font-black mt-0.5">✓</span>
-                            <span><strong>Temel Terminoloji Hakimiyeti:</strong> Incoterms 2020, CMR, Bill of Lading, Freight, Customs Clearance gibi mülakat ve ofis terimlerini telaffuzlarıyla ezberleme.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-orange-400 font-black mt-0.5">✓</span>
-                            <span><strong>Çok Kolay &amp; Kolay Sesli Kitaplar:</strong> 10–12 sayfalık çift dilli (İngilizce-Türkçe) hikayeleri sesli dinleyerek okuma ve anlama hızını artırma.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-orange-400 font-black mt-0.5">✓</span>
-                            <span><strong>Korkusuz Konuşma Başlangıcı:</strong> Yapay zeka koçuyla hata yapma çekincesi olmadan sesli tekrar ve adım adım e-posta kurma.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-orange-400 font-black mt-0.5">✓</span>
-                            <span><strong>Sınav Başarı Sertifikası:</strong> Bilgi düzeyinizi ölçüp indirilebilir Dijital Başarı Kartı ile yetkinliğinizi gösterme.</span>
-                        </li>
-                    </ul>
-                    <div class="pt-2">
-                        <a href="https://lojilngo.onrender.com/?tab=cards" class="inline-flex items-center gap-2 text-xs font-black text-orange-400 hover:text-orange-300 uppercase tracking-wider">
-                            Temel Kelime &amp; Okuma Pratiğine Git →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Track 2: Deneyimli Sektör Profesyonelleri -->
-                <div class="bg-gradient-to-br from-zinc-900/70 to-zinc-950 border border-emerald-500/25 rounded-3xl p-7 sm:p-8 space-y-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-widest">
-                            Orta &amp; Üst Seviye Alıştırmalar
-                        </span>
-                        <span class="text-2xl">🚢</span>
-                    </div>
-                    <h3 class="text-2xl font-black text-white">Saha, Operasyon &amp; Dış Ticaret Profesyonelleri</h3>
-                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                        Freight forwarderlar, gümrük müşavirleri, ithalat/ihracat uzmanları, dispatch ve operasyon yöneticileri için yüksek tempolu ve ileri seviye senaryolarla donatılmıştır.
-                    </p>
-                    <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-black mt-0.5">✓</span>
-                            <span><strong>Üst Seviye Kriz Diyalogları:</strong> Demurrage/detention itirazları, mühür uyuşmazlığı, hasarlı yük (discrepancy) ve liman/sınır kapısı müzakereleri.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-black mt-0.5">✓</span>
-                            <span><strong>Kurumsal Yazışma &amp; Jargon Denetimi:</strong> Navlun teklifi, booking teyidi ve acente yazışmalarında yapay zeka tabanlı ton, gramer ve terminoloji puanlaması.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-black mt-0.5">✓</span>
-                            <span><strong>Orta &amp; Zor Seviye 25–40 Sayfalık Eserler:</strong> İleri okuma akıcılığı ve karmaşık bağlam anlama için genişletilmiş 89 kitaplık kütüphane.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-black mt-0.5">✓</span>
-                            <span><strong>Rol Bazlı Uzmanlık:</strong> Kayıt sırasında seçtiğiniz göreve göre (Forwarder, Gümrük, Dispatch, Satış, Operasyon) kişiselleştirilen senaryolar.</span>
-                        </li>
-                    </ul>
-                    <div class="pt-2">
-                        <a href="https://lojilngo.onrender.com/?tab=phone" class="inline-flex items-center gap-2 text-xs font-black text-emerald-400 hover:text-emerald-300 uppercase tracking-wider">
-                            Üst Seviye Konuşma Simülatörünü Aç →
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ALL 9 MODULES SHOWCASE -->
-        <section id="moduller" class="py-24 max-w-7xl mx-auto px-4 md:px-8">
-            <div class="text-center mb-16 space-y-4">
-                <span class="text-[9px] font-black tracking-widest text-emerald-400 bg-emerald-950/40 border border-emerald-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                    UYGULAMA İÇİ TÜM MODÜLLER (9 MODÜL)
-                </span>
-                <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight">
-                    Siteye Girdiğinizde Sizi Neler Bekliyor?
-                </h2>
-                <p class="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-                    Lojilingo uygulamasının sol menüsünde yer alan 9 modülün tamamı tek bir öğrenme döngüsü içinde birbiriyle entegre çalışır. İstediğiniz modüle doğrudan tıklayarak canlı uygulamaya geçebilirsiniz.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- 1. Pano -->
-                <a href="https://lojilngo.onrender.com/?tab=dashboard" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-orange-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-orange-950/40 border border-orange-500/25 flex items-center justify-center text-2xl">📊</div>
-                            <span class="text-[9px] font-mono font-black text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full">01 • PANO</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-orange-400 transition-colors">Pano (Performans &amp; Rütbe Merkezi)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            XP puanınızı, günlük çalışma serinizi (streak), kariyer rütbenizi, haftalık ilerleme grafiğinizi ve Seviye Haritanızı tek ekrandan izleyin; tek tıkla eksik kelimelerinize geri dönün.
+                    <!-- Left Proposition Column -->
+                    <div class="lg:col-span-5 space-y-6 text-left">
+                        <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 tracking-wide">
+                            Lojistik Sektörüne Özel Eğitim Akademisi <span aria-hidden="true">·</span> Web ve Mobil PWA
                         </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-orange-400">Modüle Git →</span>
-                </a>
 
-                <!-- 2. Kelimeler -->
-                <a href="https://lojilngo.onrender.com/?tab=cards" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-amber-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-amber-950/40 border border-amber-500/25 flex items-center justify-center text-2xl">🗂️</div>
-                            <span class="text-[9px] font-mono font-black text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">02 • KELİMELER</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-amber-400 transition-colors">Kelimeler (SM-2 Akıllı Kartlar)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Aralıklı tekrar (Spaced Repetition SM-2) algoritmasıyla lojistik terimlerini ve günlük operasyon ifadelerini sağa-sola kaydırarak kalıcı hafızaya kazıyın; fonetik telaffuzları dinleyin.
+                        <h1 class="font-display font-extrabold tracking-tight text-zinc-950 dark:text-white text-balance leading-[1.08]" style="font-size: clamp(2.15rem, 3.8vw, 3.35rem);">
+                            Lojistik İngilizcesini Operasyonun İçinde Öğrenin
+                        </h1>
+
+                        <p class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+                            Taşımacılık, dış ticaret ve gümrük süreçleri için eğitim amaçlı geliştirilen Lojilingo; yeni mezunlar için sağlam bir başlangıç, sektör profesyonelleri için ileri düzey kriz ve yazışma pratiği sunar.
                         </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-amber-400">Modüle Git →</span>
-                </a>
 
-                <!-- 3. Hikaye (89 Kitap) -->
-                <a href="https://lojilngo.onrender.com/?tab=story" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-emerald-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-950/40 border border-emerald-500/25 flex items-center justify-center text-2xl">📖</div>
-                            <span class="text-[9px] font-mono font-black text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">03 • HİKAYE (89 KİTAP)</span>
+                        <!-- Action & Theme Switch Row -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="https://lojilngo.onrender.com/"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+                                Ücretsiz Başla
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            </a>
+                            <a href="#interaktif-sim"
+                               class="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-zinc-950 dark:hover:border-white text-zinc-900 dark:text-zinc-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0">
+                                Ekranları İncele
+                            </a>
                         </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-emerald-400 transition-colors">Hikaye Kütüphanesi (89 Sesli Kitap)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Çok Kolay ve Kolay (10–12 sayfa) seviyesinden Orta ve Zor (25–40 sayfa) seviyesine kadar 89 adet çift dilli, sesli okuma destekli eserle okuma ve dinleme akıcılığınızı geliştirin.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-emerald-400">Modüle Git →</span>
-                </a>
 
-                <!-- 4. Yazışma -->
-                <a href="https://lojilngo.onrender.com/?tab=email" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-sky-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-sky-950/40 border border-sky-500/25 flex items-center justify-center text-2xl">✉️</div>
-                            <span class="text-[9px] font-mono font-black text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full">04 • YAZIŞMA</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-sky-400 transition-colors">Yazışma (Kurumsal E-Posta Akademisi)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Yurt dışı acentelere navlun teklifi, yükleme rezervasyonu (booking), gecikme bildirimi ve demurrage itirazı mailleri yazın; yapay zeka yanıtınızı anında puanlayıp iyileştirsin.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-sky-400">Modüle Git →</span>
-                </a>
-
-                <!-- 5. Simülatör -->
-                <a href="https://lojilngo.onrender.com/?tab=phone" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-cyan-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-950/40 border border-cyan-500/25 flex items-center justify-center text-2xl">🎙️</div>
-                            <span class="text-[9px] font-mono font-black text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full">05 • SİMÜLATÖR</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-cyan-400 transition-colors">Simülatör (Sesli &amp; Mesajlaşma Koçu)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Mikrofonunuzla Rotterdam gümrük memuru, sınır kontrol yetkilisi, depo amiri veya yurt dışı acentesiyle gerçek zamanlı konuşma ve saha mesajlaşma senaryoları yapın.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-cyan-400">Modüle Git →</span>
-                </a>
-
-                <!-- 6. Pratik Yap -->
-                <a href="https://lojilngo.onrender.com/?tab=practice" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-teal-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-teal-950/40 border border-teal-500/25 flex items-center justify-center text-2xl">🔊</div>
-                            <span class="text-[9px] font-mono font-black text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">06 • PRATİK YAP</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-teal-400 transition-colors">Pratik Yap (Telaffuz &amp; Sesli Tekrar)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Lojistik cümlelerini ve kritik terimleri yüksek sesle okuyarak telaffuz doğruluğunuzu ölçün; vurgu ve akıcılık hatalarınızı anlık geri bildirimle düzeltin.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-teal-400">Modüle Git →</span>
-                </a>
-
-                <!-- 7. Bulmaca -->
-                <a href="https://lojilngo.onrender.com/?tab=match" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-indigo-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-950/40 border border-indigo-500/25 flex items-center justify-center text-2xl">🧩</div>
-                            <span class="text-[9px] font-mono font-black text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">07 • BULMACA</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-indigo-400 transition-colors">Bulmaca (Hızlı Kelime Eşleştirme)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            İngilizce lojistik terimlerini Türkçe karşılıklarıyla zamana karşı yarışarak eşleştirin; sıkıcı ezber yerine oyunlaştırılmış refleks geliştirme deneyimi yaşayın.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-indigo-400">Modüle Git →</span>
-                </a>
-
-                <!-- 8. Sınav Modu -->
-                <a href="https://lojilngo.onrender.com/?tab=quiz" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-pink-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-pink-950/40 border border-pink-500/25 flex items-center justify-center text-2xl">🧠</div>
-                            <span class="text-[9px] font-mono font-black text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-full">08 • SINAV MODU</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-pink-400 transition-colors">Sınav Modu &amp; Başarı Sertifikası</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Sektörel seviye testleriyle bilginizi ölçün; sınav sonunda adınıza özel yüksek çözünürlüklü Dijital Başarı Kartını (PNG) oluşturup indirin ve LinkedIn/WhatsApp'ta paylaşın.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-pink-400">Modüle Git →</span>
-                </a>
-
-                <!-- 9. Yönetici -->
-                <a href="https://lojilngo.onrender.com/" class="bg-zinc-900/35 border border-zinc-800/90 hover:border-rose-500/50 p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-rose-950/40 border border-rose-500/25 flex items-center justify-center text-2xl">🛡️</div>
-                            <span class="text-[9px] font-mono font-black text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full">09 • YÖNETİCİ</span>
-                        </div>
-                        <h3 class="text-lg font-black text-white mb-2 group-hover:text-rose-400 transition-colors">Yönetici Paneli (Kurumsal &amp; Eğitim Takibi)</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Lojistik firmaları, akademisyenler ve eğitim yöneticileri için kullanıcı ilerleme raporları, kelime havuzu yönetimi, Google Sheets senkronizasyonu ve içerik kontrol merkezi.
-                        </p>
-                    </div>
-                    <span class="mt-4 text-[10px] font-bold text-zinc-500 group-hover:text-rose-400">Uygulamaya Git →</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- INTERAKTİF SİMÜLATÖR (4 CANLI SEKME) -->
-        <section id="interaktif-sim" class="py-24 bg-zinc-900/15 border-y border-zinc-900 relative">
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.03),transparent_60%)] pointer-events-none"></div>
-
-            <div class="max-w-6xl mx-auto px-4 md:px-8">
-                <div class="text-center mb-12 space-y-4">
-                    <span class="text-[9px] font-black tracking-widest text-orange-500 bg-orange-950/40 border border-orange-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                        CANLI DENEYİM MERKEZİ
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                        Uygulamaya Girmeden Önce Birebir Test Edin
-                    </h2>
-                    <p class="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-                        Aşağıdaki konsoldan Pano, SM-2 Kelime Kartları, Çift Dilli Hikaye Okuyucu ve Yapay Zeka Konuşma Simülatörü modüllerini interaktif olarak deneyebilirsiniz.
-                    </p>
-                </div>
-
-                <div class="bg-neutral-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden relative neon-shadow-orange">
-                    <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
-                            <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
-                            <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
-                            <span class="text-[10px] text-zinc-400 font-mono ml-2 uppercase tracking-widest font-black flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
-                                LOJILINGO İNTERAKTİF ÖNİZLEME
-                            </span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="flex items-center gap-1.5 text-[10px] bg-zinc-950 px-2.5 py-1 rounded-md border border-zinc-800">
-                                <span class="text-zinc-500">Mod:</span>
-                                <span class="font-black text-white">Eğitim Simülasyonu</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-[10px] bg-orange-950/40 text-orange-400 px-2.5 py-1 rounded-md border border-orange-500/20">
-                                <span class="animate-pulse">🔥</span>
-                                <span class="font-black">7 Gün Seri</span>
+                        <!-- Black / White Theme Switch matching the live app -->
+                        <div class="pt-3 flex items-center gap-3">
+                            <span class="text-xs text-zinc-500 dark:text-zinc-400">Uygulama Görünümü:</span>
+                            <div class="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800" role="group" aria-label="Tema seçimi">
+                                <button type="button" id="theme-btn-light" onclick="setShowcaseTheme('light')"
+                                        class="px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-white text-zinc-950 shadow-sm">
+                                    Beyaz
+                                </button>
+                                <button type="button" id="theme-btn-dark" onclick="setShowcaseTheme('dark')"
+                                        class="px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer text-zinc-600 dark:text-zinc-400">
+                                    Siyah
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-col lg:flex-row min-h-[480px]">
-                        <aside class="w-full lg:w-64 bg-zinc-900/40 border-b lg:border-b-0 lg:border-r border-zinc-800 p-4 space-y-2 flex flex-row lg:flex-col overflow-x-auto shrink-0" role="tablist">
-                            <button id="nav-btn-dash" onclick="switchPreviewTab('dash')" role="tab" aria-selected="true"
-                                    class="w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap bg-gradient-to-r from-orange-500/10 to-transparent border-l-2 border-orange-500 text-orange-400">
-                                <span class="text-base">📊</span>
-                                <div>
-                                    <span class="block">Pano &amp; Rütbe</span>
-                                    <span class="text-[9px] text-zinc-500 font-mono font-medium block">XP &amp; Gelişim Takibi</span>
+                    <!-- Right Visual Column: Real Desktop + Mobile App Preview Frame -->
+                    <div class="lg:col-span-7 relative pb-8 sm:pb-10 lg:pb-6">
+                        <!-- Desktop Frame -->
+                        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-obsidian-900 overflow-hidden shadow-[0_24px_60px_rgba(9,9,11,0.12)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                            <!-- Browser Window Chrome -->
+                            <div class="h-10 px-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5" aria-hidden="true">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
                                 </div>
+                                <span class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">lojilngo.onrender.com</span>
+                                <span class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Pano</span>
+                            </div>
+
+                            <!-- Desktop App Interior (Sidebar + Pano Visual) -->
+                            <div class="grid grid-cols-12 min-h-[340px] sm:min-h-[380px]">
+                                <!-- Authentic App Sidebar -->
+                                <div class="hidden sm:flex sm:col-span-4 flex-col justify-between p-4 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950">
+                                    <div class="space-y-1">
+                                        <div class="flex items-center gap-2 px-2 pb-3 mb-2 border-b border-zinc-100 dark:border-zinc-800/80">
+                                            <span class="w-4 h-4 rounded-full border-2 border-orange-500 inline-block"></span>
+                                            <span class="font-display font-bold text-sm text-zinc-950 dark:text-white">Loji<span class="text-orange-500">lingo</span></span>
+                                        </div>
+                                        <button type="button" onclick="heroSelectDeviceScreen('pano')" id="hero-side-pano" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-obsidian-850 text-orange-600 dark:text-orange-400 flex items-center justify-between cursor-pointer">
+                                            <span>Pano</span>
+                                        </button>
+                                        <button type="button" onclick="heroSelectDeviceScreen('kelimeler')" id="hero-side-kelimeler" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer">
+                                            Kelimeler
+                                        </button>
+                                        <button type="button" onclick="heroSelectDeviceScreen('hikaye')" id="hero-side-hikaye" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer">
+                                            Hikaye (89 Kitap)
+                                        </button>
+                                        <button type="button" onclick="heroSelectDeviceScreen('yazisma')" id="hero-side-yazisma" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer">
+                                            Yazışma
+                                        </button>
+                                        <button type="button" onclick="heroSelectDeviceScreen('simulator')" id="hero-side-simulator" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer">
+                                            Simülatör
+                                        </button>
+                                        <a href="#moduller" class="block px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300">
+                                            + Pratik, Bulmaca, Sınav
+                                        </a>
+                                    </div>
+                                    <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-[11px] text-zinc-500 flex items-center justify-between">
+                                        <span>Seviye 4</span>
+                                        <span class="font-mono tabular-nums text-zinc-900 dark:text-zinc-200 font-semibold">1,450 XP</span>
+                                    </div>
+                                </div>
+
+                                <!-- Authentic Desktop Canvas Area (Dynamic visual preview) -->
+                                <div class="col-span-12 sm:col-span-8 p-5 sm:p-6 bg-zinc-50 dark:bg-obsidian-900 flex flex-col justify-between gap-4">
+                                    <div id="hero-screen-content" class="space-y-4">
+                                        <!-- Default Hero Screen: Pano -->
+                                        <div class="flex items-start justify-between gap-4">
+                                            <div>
+                                                <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Operasyon Özeti</p>
+                                                <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Haftalık Gelişim ve Seri</h2>
+                                            </div>
+                                            <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400 tabular-nums">12 Gün Seri</span>
+                                        </div>
+
+                                        <!-- 3 Crisp Monochrome KPI Tiles -->
+                                        <div class="grid grid-cols-3 gap-2.5">
+                                            <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                                                <span class="text-[10px] text-zinc-500 block">Terim Hafızası</span>
+                                                <span class="font-mono text-lg font-bold text-zinc-950 dark:text-white tabular-nums mt-0.5 block">184</span>
+                                            </div>
+                                            <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                                                <span class="text-[10px] text-zinc-500 block">Okunan Sayfa</span>
+                                                <span class="font-mono text-lg font-bold text-zinc-950 dark:text-white tabular-nums mt-0.5 block">76</span>
+                                            </div>
+                                            <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                                                <span class="text-[10px] text-zinc-500 block">Simülasyon</span>
+                                                <span class="font-mono text-lg font-bold text-orange-600 dark:text-orange-400 tabular-nums mt-0.5 block">%94</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Crisp SVG Performance Area Chart (Matches Dashboard.tsx) -->
+                                        <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5">
+                                            <div class="flex items-center justify-between text-[11px] text-zinc-500 mb-2">
+                                                <span>XP &amp; Kelime İlerlemesi</span>
+                                                <span class="font-mono tabular-nums text-zinc-700 dark:text-zinc-300">Son 7 Gün</span>
+                                            </div>
+                                            <svg viewBox="0 0 360 95" class="w-full h-24 overflow-visible" aria-label="Haftalık ilerleme grafiği">
+                                                <defs>
+                                                    <linearGradient id="heroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="#f97316" stop-opacity="0.28" />
+                                                        <stop offset="100%" stop-color="#f97316" stop-opacity="0.0" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <line x1="0" y1="22" x2="360" y2="22" stroke="currentColor" class="text-zinc-200 dark:text-zinc-800" stroke-dasharray="3 3" />
+                                                <line x1="0" y1="54" x2="360" y2="54" stroke="currentColor" class="text-zinc-200 dark:text-zinc-800" stroke-dasharray="3 3" />
+                                                <path d="M0,78 C55,70 85,48 135,52 C185,56 225,26 275,30 C315,34 335,14 360,12 L360,92 L0,92 Z" fill="url(#heroAreaGrad)" />
+                                                <path d="M0,78 C55,70 85,48 135,52 C185,56 225,26 275,30 C315,34 335,14 360,12" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+                                                <circle cx="275" cy="30" r="3.5" fill="#f97316" />
+                                                <circle cx="360" cy="12" r="4" fill="#f97316" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">
+                                        Sol menüdeki başlıklara tıklayarak masaüstü uygulama ekranlarını önizleyebilirsiniz.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overlapping Native Mobile PWA Preview Card -->
+                        <div class="hidden sm:block absolute -bottom-2 right-4 w-56 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 shadow-[0_20px_50px_rgba(9,9,11,0.22)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
+                            <div class="px-3.5 py-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[10px]">
+                                <span class="font-semibold text-zinc-900 dark:text-white">Mobil PWA</span>
+                                <span class="font-mono text-zinc-400">09:41</span>
+                            </div>
+                            <div class="p-3.5 space-y-2.5">
+                                <div class="text-[10px] text-zinc-500">SM-2 Aktif Kart</div>
+                                <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-obsidian-900 p-3 text-center">
+                                    <div class="font-display font-bold text-sm text-zinc-950 dark:text-white">Incoterms 2020</div>
+                                    <div class="text-[10px] font-mono text-zinc-500 mt-0.5">FOB · CIF · DDP</div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1 pt-1 border-t border-zinc-100 dark:border-zinc-800 text-[9px] text-center text-zinc-500">
+                                    <span class="text-orange-500 font-semibold">Pano</span>
+                                    <span>Kart</span>
+                                    <span>Hikaye</span>
+                                    <span>Sesli</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Column Quiet Capability Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-12 mt-12 border-t border-zinc-200 dark:border-zinc-800/80 text-left">
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white tabular-nums">9 Modül</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Pano, kartlar, hikaye, yazışma, simülatör ve sınav</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-orange-600 dark:text-orange-400 tabular-nums">89 Kitap</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Çok Kolay’dan Zor seviyeye sesli çift dilli kütüphane</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white">SM-2 &amp; AI</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Aralıklı tekrar hafızası ve yapay zeka ses değerlendirmesi</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white">Mobil PWA</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Android ve iOS ana ekranına kurulabilir arayüz</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DUAL-AUDIENCE CURRICULUM (CLEAN BLACK & WHITE COMPARISON) -->
+        <section id="hedef-kitle" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl space-y-3 mb-12 text-left">
+                    <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                        Eğitim Amaçlı Müfredat <span aria-hidden="true">·</span> İki Ayrı Uzmanlık Yolu
+                    </p>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white text-balance">
+                        Yeni Mezunlardan Deneyimli Saha Uzmanlarına
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        İster lojistik ve dış ticaret alanında ilk işinize hazırlanın, ister uluslararası operasyonları yönetin; seviyenize uygun modüllerle doğrudan pratik yapın.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Track 1: New Graduates & Learners -->
+                    <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-obsidian-900 p-7 sm:p-9 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                                <span class="font-mono font-semibold text-orange-600 dark:text-orange-400">01 · Başlangıç &amp; Gelişim</span>
+                                <span>Öğrenciler ve Yeni Mezunlar</span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+                                Sektöre Güçlü Başlangıç
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                İş mülakatlarına ve ofis iletişimine sıfırdan hazırlanmak isteyen adaylar için yapılandırılmış temel eğitim seti.
+                            </p>
+                            <ul class="space-y-3 pt-2 text-sm text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800">
+                                <li class="flex items-baseline gap-2.5 pt-2">
+                                    <span class="font-mono text-xs text-orange-500">01</span>
+                                    <span>Incoterms 2020, CMR ve Bill of Lading terimlerini sesli kartlarla kalıcı öğrenme</span>
+                                </li>
+                                <li class="flex items-baseline gap-2.5">
+                                    <span class="font-mono text-xs text-orange-500">02</span>
+                                    <span>Çok Kolay ve Kolay (10–12 sayfa) çift dilli hikayelerle okuma hızı kazanma</span>
+                                </li>
+                                <li class="flex items-baseline gap-2.5">
+                                    <span class="font-mono text-xs text-orange-500">03</span>
+                                    <span>Adım adım e-posta şablonları ve indirilebilir Sınav Başarı Kartı</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <a href="https://lojilngo.onrender.com/?tab=cards" class="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-white hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+                                Temel Kartlarla Başla
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Track 2: Industry Professionals -->
+                    <article class="rounded-2xl border border-zinc-950 dark:border-zinc-700 bg-zinc-950 dark:bg-obsidian-950 text-white p-7 sm:p-9 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-xs text-zinc-400">
+                                <span class="font-mono font-semibold text-orange-400">02 · Orta &amp; Üst Seviye</span>
+                                <span>Aktif Sektör Profesyonelleri</span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                İleri Operasyon ve Kriz Yönetimi
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed">
+                                Freight forwarder, gümrük müşaviri, ihracat/ithalat ve dispatch ekipleri için yüksek tempolu saha alıştırmaları.
+                            </p>
+                            <ul class="space-y-3 pt-2 text-sm text-zinc-300 border-t border-zinc-800">
+                                <li class="flex items-baseline gap-2.5 pt-2">
+                                    <span class="font-mono text-xs text-orange-400">01</span>
+                                    <span>Demurrage, detention ve hasarlı yük (discrepancy) kriz müzakere senaryoları</span>
+                                </li>
+                                <li class="flex items-baseline gap-2.5">
+                                    <span class="font-mono text-xs text-orange-400">02</span>
+                                    <span>Gümrük müfettişi ve sınır kapısı sesli telefon simülasyonları</span>
+                                </li>
+                                <li class="flex items-baseline gap-2.5">
+                                    <span class="font-mono text-xs text-orange-400">03</span>
+                                    <span>Orta ve Zor (25–40 sayfa) eserler ile AI kurumsal mail ton denetimi</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <a href="https://lojilngo.onrender.com/?tab=phone" class="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-orange-400 transition-colors">
+                                Üst Seviye Simülatörü Aç
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE APP VISUAL GALLERY (OBSIDIAN BLACK STAGE) -->
+        <section id="interaktif-sim" class="py-16 sm:py-24 bg-obsidian-950 text-zinc-100 border-b border-zinc-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
+                    <div class="max-w-2xl space-y-3">
+                        <p class="text-xs font-medium text-zinc-400">
+                            Uygulama Ekranları ve Canlı Önizleme <span aria-hidden="true">·</span> 5 İnteraktif Görünüm
+                        </p>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
+                            Gerçek Uygulama Arayüzünü Deneyimleyin
+                        </h2>
+                    </div>
+                    <a href="https://lojilngo.onrender.com/" class="inline-flex items-center gap-2 text-xs font-semibold text-orange-400 hover:text-orange-300 whitespace-nowrap shrink-0">
+                        Tam Sürümü Tarayıcıda Aç →
+                    </a>
+                </div>
+
+                <!-- Interactive App Frame -->
+                <div class="rounded-2xl border border-zinc-800 bg-obsidian-900 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+                    <!-- Top App Bar -->
+                    <div class="px-5 py-3.5 bg-obsidian-950 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="font-display text-sm font-bold text-white">Loji<span class="text-orange-500">lingo</span></span>
+                            <span class="text-zinc-600" aria-hidden="true">/</span>
+                            <span id="studio-active-label" class="text-xs text-zinc-400">Pano ve Kariyer Rütbesi</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs font-mono text-zinc-400 tabular-nums">
+                            <span>9 Modül</span>
+                            <span class="text-orange-400">89 Kitap</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row min-h-[500px]">
+                        <!-- App Navigation Rail -->
+                        <aside class="w-full lg:w-64 bg-obsidian-950 border-b lg:border-b-0 lg:border-r border-zinc-800 p-3 flex flex-row lg:flex-col gap-1.5 overflow-x-auto shrink-0" role="tablist" aria-label="Uygulama Ekranları">
+                            <button id="nav-btn-dash" onclick="switchPreviewTab('dash')" role="tab" aria-selected="true"
+                                    class="w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap bg-zinc-800 text-white cursor-pointer">
+                                <span>01. Pano &amp; Harita</span>
                             </button>
                             <button id="nav-btn-words" onclick="switchPreviewTab('words')" role="tab" aria-selected="false"
-                                    class="w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white">
-                                <span class="text-base">🗂️</span>
-                                <div>
-                                    <span class="block">Kelimeler (SM-2)</span>
-                                    <span class="text-[9px] text-zinc-500 font-mono font-medium block">Sesli Terim Kartları</span>
-                                </div>
+                                    class="w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">
+                                <span>02. Kelimeler (SM-2)</span>
                             </button>
                             <button id="nav-btn-story" onclick="switchPreviewTab('story')" role="tab" aria-selected="false"
-                                    class="w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white">
-                                <span class="text-base">📖</span>
-                                <div>
-                                    <span class="block">Hikaye (89 Kitap)</span>
-                                    <span class="text-[9px] text-zinc-500 font-mono font-medium block">Çift Dilli Sesli Okuma</span>
-                                </div>
+                                    class="w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">
+                                <span>03. Hikaye (89 Kitap)</span>
                             </button>
                             <button id="nav-btn-sim" onclick="switchPreviewTab('sim')" role="tab" aria-selected="false"
-                                    class="w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white">
-                                <span class="text-base">🎙️</span>
-                                <div>
-                                    <span class="block">Sesli Simülatör</span>
-                                    <span class="text-[9px] text-zinc-500 font-mono font-medium block">Başlangıç &amp; Üst Seviye</span>
-                                </div>
+                                    class="w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">
+                                <span>04. Sesli AI &amp; Yazışma</span>
+                            </button>
+                            <button id="nav-btn-cert" onclick="switchPreviewTab('cert')" role="tab" aria-selected="false"
+                                    class="w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">
+                                <span>05. Bulmaca &amp; Sertifika</span>
                             </button>
                         </aside>
 
-                        <div class="flex-1 p-6 sm:p-8 relative">
-                            <!-- 1. Dashboard -->
+                        <!-- Screen Stage -->
+                        <div class="flex-1 p-6 sm:p-8 flex flex-col justify-between">
+
+                            <!-- SCREEN 1: PANO -->
                             <div id="view-dash" class="space-y-6">
-                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                                    <div class="text-left">
-                                        <h3 class="text-lg font-black text-white">Akademik Durum ve Kariyer Gelişimi</h3>
-                                        <p class="text-[11px] text-zinc-500">Yeni mezundan kıdemli operasyon uzmanına seviye ilerleme sistemi.</p>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <h3 class="font-display text-lg font-bold text-white">Kariyer Rütbesi ve Öğrenme Analitiği</h3>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Günlük çalışma seriniz, tekrar bekleyen kelimeler ve seviye haritanız tek ekranda.</p>
                                     </div>
-                                    <span class="text-[9px] font-mono font-black text-emerald-400 bg-emerald-950/40 border border-emerald-500/20 px-2.5 py-1 rounded">
-                                        ● CANLI SENKRONİZASYON
-                                    </span>
+                                    <a href="https://lojilngo.onrender.com/?tab=dashboard" class="text-xs font-semibold text-orange-400 hover:text-orange-300 whitespace-nowrap">Canlı Panoyu Aç →</a>
                                 </div>
 
-                                <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl text-left space-y-3">
-                                    <div class="flex justify-between items-center text-xs">
-                                        <span class="font-black text-zinc-300">Mevcut Rütbe: Seviye 2 (Gümrük Operatörü)</span>
-                                        <span class="font-mono text-zinc-400">450 / 500 XP</span>
+                                <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-5 space-y-3">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-semibold text-zinc-200">Mevcut Rütbe: 4. Kat · Kıdemli Operasyon Uzmanı</span>
+                                        <span class="font-mono text-zinc-400 tabular-nums">1,450 / 1,600 XP</span>
                                     </div>
-                                    <div class="w-full bg-zinc-950 h-2.5 rounded-full overflow-hidden border border-zinc-800">
-                                        <div class="bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 h-full w-[90%] rounded-full"></div>
+                                    <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                                        <div class="h-full w-[88%] bg-orange-500 rounded-full"></div>
                                     </div>
-                                    <div class="text-[11px] text-zinc-400">💡 50 XP daha kazanarak <strong>Lojistik Uzmanı</strong> rütbesine yükselin ve üst seviye kriz senaryolarının kilidini açın.</div>
+                                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2 text-[11px] font-mono text-zinc-500">
+                                        <span class="text-zinc-300">1. Stajyer</span>
+                                        <span class="text-zinc-300">2. Asistan</span>
+                                        <span class="text-zinc-300">3. Gümrük</span>
+                                        <span class="text-orange-400 font-semibold">4. Operasyon</span>
+                                        <span>5. Müdür</span>
+                                        <span>6. Direktör</span>
+                                    </div>
                                 </div>
 
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                    <div class="bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl text-left">
-                                        <span class="text-[9px] text-zinc-500 uppercase font-bold block">Öğrenilen Terim</span>
-                                        <span class="text-2xl font-black text-white font-mono leading-none mt-1 block">42</span>
-                                        <span class="text-[9px] text-emerald-500 mt-1 block font-bold">↑ SM-2 Hafıza</span>
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-4">
+                                        <span class="text-[11px] text-zinc-500 block">SM-2 Öğrenilen</span>
+                                        <span class="font-mono text-2xl font-bold text-white tabular-nums mt-1 block">184</span>
                                     </div>
-                                    <div class="bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl text-left">
-                                        <span class="text-[9px] text-zinc-500 uppercase font-bold block">Sesli Hikayeler</span>
-                                        <span class="text-2xl font-black text-orange-500 font-mono leading-none mt-1 block">89</span>
-                                        <span class="text-[9px] text-zinc-400 mt-1 block font-bold">4 Zorluk Seviyesi</span>
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-4">
+                                        <span class="text-[11px] text-zinc-500 block">Kitap Arşivi</span>
+                                        <span class="font-mono text-2xl font-bold text-orange-400 tabular-nums mt-1 block">89</span>
                                     </div>
-                                    <div class="bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl text-left">
-                                        <span class="text-[9px] text-zinc-500 uppercase font-bold block">Mail &amp; Mesaj</span>
-                                        <span class="text-2xl font-black text-white font-mono leading-none mt-1 block">18</span>
-                                        <span class="text-[9px] text-emerald-500 mt-1 block font-bold">AI Onaylı Yazım</span>
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-4">
+                                        <span class="text-[11px] text-zinc-500 block">AI E-Posta Skoru</span>
+                                        <span class="font-mono text-2xl font-bold text-white tabular-nums mt-1 block">92%</span>
                                     </div>
-                                    <div class="bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl text-left">
-                                        <span class="text-[9px] text-zinc-500 uppercase font-bold block">Telaffuz Skoru</span>
-                                        <span class="text-2xl font-black text-emerald-400 font-mono leading-none mt-1 block">94%</span>
-                                        <span class="text-[9px] text-zinc-400 mt-1 block font-bold">Ortalama Başarı</span>
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-4">
+                                        <span class="text-[11px] text-zinc-500 block">Telaffuz Başarısı</span>
+                                        <span class="font-mono text-2xl font-bold text-white tabular-nums mt-1 block">95%</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- 2. Words (SM-2) -->
+                            <!-- SCREEN 2: KELİMELER (SM-2) -->
                             <div id="view-words" class="space-y-6 hidden">
-                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
-                                        <span class="text-[9px] font-black text-orange-400 bg-orange-950/50 border border-orange-500/25 px-2.5 py-1 rounded-md">SPACED REPETITION (SM-2)</span>
-                                        <h3 class="text-lg font-black text-white mt-2">Etkileşimli Lojistik Kelime Kartları</h3>
+                                        <h3 class="font-display text-lg font-bold text-white">SM-2 Aralıklı Tekrar Kelime Kartları</h3>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Karta tıklayarak Türkçe açıklamasını görün veya İngilizce telaffuzunu dinleyin.</p>
                                     </div>
-                                    <button type="button" onclick="speakCurrentWord()" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-orange-500 text-[11px] font-bold text-zinc-200 transition-colors cursor-pointer">
-                                        🔊 Kelimeyi Dinle
+                                    <button type="button" onclick="speakCurrentWord()" class="px-3.5 py-2 rounded-lg border border-zinc-700 hover:border-orange-500 text-xs font-semibold text-white transition-colors whitespace-nowrap cursor-pointer">
+                                        İngilizce Dinle
                                     </button>
                                 </div>
 
-                                <div class="flex flex-col md:flex-row items-center gap-8 py-2">
-                                    <div class="w-full md:w-1/2 flex flex-col gap-2 text-left">
-                                        <button id="word-selector-0" onclick="updatePreviewWord(0)" class="px-3.5 py-2.5 rounded-xl border text-xs font-black transition-all bg-orange-500/10 border-orange-500 text-orange-400 flex items-center justify-between cursor-pointer">
-                                            <span>Demurrage (Demoraj)</span>
-                                            <span class="text-[8.5px] font-mono text-zinc-500">İleri Liman</span>
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                    <div class="md:col-span-5 flex flex-col gap-2">
+                                        <button type="button" id="word-selector-0" onclick="updatePreviewWord(0)" class="px-4 py-3 rounded-xl border text-left text-xs font-semibold transition-colors bg-zinc-800 border-orange-500 text-white flex items-center justify-between cursor-pointer">
+                                            <span>Demurrage</span>
+                                            <span class="font-mono text-[11px] text-zinc-400">İleri Liman</span>
                                         </button>
-                                        <button id="word-selector-1" onclick="updatePreviewWord(1)" class="px-3.5 py-2.5 rounded-xl border text-xs font-black text-zinc-400 hover:text-white transition-all bg-zinc-900/60 border-zinc-800 flex items-center justify-between cursor-pointer">
+                                        <button type="button" id="word-selector-1" onclick="updatePreviewWord(1)" class="px-4 py-3 rounded-xl border text-left text-xs font-medium text-zinc-400 hover:text-white transition-colors bg-obsidian-950 border-zinc-800 flex items-center justify-between cursor-pointer">
                                             <span>Incoterms 2020</span>
-                                            <span class="text-[8.5px] font-mono text-zinc-500">Temel Dış Ticaret</span>
+                                            <span class="font-mono text-[11px] text-zinc-500">Dış Ticaret</span>
                                         </button>
-                                        <button id="word-selector-2" onclick="updatePreviewWord(2)" class="px-3.5 py-2.5 rounded-xl border text-xs font-black text-zinc-400 hover:text-white transition-all bg-zinc-900/60 border-zinc-800 flex items-center justify-between cursor-pointer">
+                                        <button type="button" id="word-selector-2" onclick="updatePreviewWord(2)" class="px-4 py-3 rounded-xl border text-left text-xs font-medium text-zinc-400 hover:text-white transition-colors bg-obsidian-950 border-zinc-800 flex items-center justify-between cursor-pointer">
                                             <span>CMR Waybill</span>
-                                            <span class="text-[8.5px] font-mono text-zinc-500">Karayolu Evrağı</span>
+                                            <span class="font-mono text-[11px] text-zinc-500">Karayolu</span>
                                         </button>
                                     </div>
 
-                                    <div class="w-full md:w-1/2 flex justify-center">
-                                        <div onclick="flipPreviewCard()" class="relative w-full max-w-xs h-52 cursor-pointer perspective-1000 select-none group">
+                                    <div class="md:col-span-7 flex justify-center">
+                                        <div onclick="flipPreviewCard()" class="relative w-full max-w-sm h-56 cursor-pointer perspective-1000 select-none group">
                                             <div id="preview-card-inner" class="relative w-full h-full transition-transform duration-500 preserve-3d">
-                                                <div class="absolute inset-0 w-full h-full bg-zinc-900 border border-orange-500/40 rounded-xl p-5 flex flex-col justify-between backface-hidden shadow-[0_0_20px_rgba(249,115,22,0.12)] group-hover:border-orange-500 transition-colors">
-                                                    <div class="flex justify-between items-center">
-                                                        <span id="prev-c-id" class="text-[8px] font-mono text-orange-400 tracking-wider font-black">TERİM KARTI #24</span>
-                                                        <span class="text-zinc-500 text-xs font-bold">↻ Karta Tıkla</span>
+                                                <div class="absolute inset-0 w-full h-full bg-obsidian-950 border border-zinc-700 group-hover:border-orange-500 rounded-2xl p-6 flex flex-col justify-between backface-hidden transition-colors">
+                                                    <div class="flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                                                        <span id="prev-c-id">KART #24</span>
+                                                        <span>Çevirmek için tıkla</span>
                                                     </div>
-                                                    <div class="text-center py-2">
-                                                        <h4 id="prev-c-title" class="text-3xl font-black text-white tracking-tight leading-none">Demurrage</h4>
-                                                        <span id="prev-c-phonetic" class="text-[10px] text-zinc-500 font-mono mt-1 block">/dɪˈmʌrɪdʒ/</span>
+                                                    <div class="text-center">
+                                                        <h4 id="prev-c-title" class="font-display text-3xl font-extrabold text-white tracking-tight">Demurrage</h4>
+                                                        <span id="prev-c-phonetic" class="text-xs text-zinc-400 font-mono mt-1.5 block">/dɪˈmʌrɪdʒ/</span>
                                                     </div>
-                                                    <div class="flex justify-between items-center text-[9px] text-zinc-500 font-bold uppercase tracking-wider">
-                                                        <span id="prev-c-category">Kategori: Liman Operasyonu</span>
-                                                        <span class="text-orange-400 group-hover:underline font-bold">Çevir →</span>
+                                                    <div class="flex justify-between items-center text-xs text-zinc-400">
+                                                        <span id="prev-c-category">Liman Operasyonu</span>
+                                                        <span class="text-orange-400 font-semibold">Türkçe Anlamı →</span>
                                                     </div>
                                                 </div>
-                                                <div class="absolute inset-0 w-full h-full bg-zinc-900 border border-emerald-500/40 rounded-xl p-5 flex flex-col justify-between rotate-y-180 backface-hidden shadow-[0_0_20px_rgba(16,185,129,0.12)]">
-                                                    <div class="text-left">
-                                                        <div class="flex justify-between items-center mb-1.5">
-                                                            <span class="text-[8px] font-mono text-emerald-400 tracking-wider font-black">TÜRKÇE ANLAMI</span>
-                                                            <span id="prev-c-back-head" class="text-[8px] text-zinc-500 font-black tracking-wider uppercase">DEMURRAGE</span>
+                                                <div class="absolute inset-0 w-full h-full bg-white text-zinc-950 border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                                                    <div>
+                                                        <div class="flex justify-between items-center text-[11px] font-mono text-zinc-500 mb-2">
+                                                            <span>TÜRKÇE KARŞILIĞI</span>
+                                                            <span id="prev-c-back-head" class="text-orange-600 font-bold">DEMURRAGE</span>
                                                         </div>
-                                                        <p id="prev-c-meaning" class="text-[11px] text-zinc-300 leading-relaxed font-medium">
-                                                            Alıcının veya taşıyıcının tır, gemi veya konteyneri anlaşılan serbest süreden (free time) fazla tutması nedeniyle ödediği gecikme cezasıdır.
+                                                        <p id="prev-c-meaning" class="text-xs sm:text-sm text-zinc-800 leading-relaxed font-medium">
+                                                            Alıcının veya taşıyıcının konteyneri anlaşılan serbest süreden fazla tutması nedeniyle ödediği bekleme cezasıdır.
                                                         </p>
                                                     </div>
-                                                    <div class="border-t border-zinc-800/80 pt-1.5 text-[10px] text-zinc-400 text-left">
-                                                        <span class="text-zinc-500 block text-[8px] uppercase font-black tracking-wider font-semibold">Örnek Cümle:</span>
-                                                        <span id="prev-c-example" class="italic text-zinc-200 block">"We must release the containers to avoid costly demurrage."</span>
-                                                        <span id="prev-c-example-tr" class="text-zinc-500 block text-[9px] mt-0.5">Maliyetli demoraj cezalarından kaçınmak için konteynerleri serbest bırakmalıyız.</span>
+                                                    <div class="border-t border-zinc-200 pt-2.5 text-xs">
+                                                        <span id="prev-c-example" class="italic text-zinc-900 font-medium block">"We must release the containers to avoid costly demurrage."</span>
+                                                        <span id="prev-c-example-tr" class="text-zinc-500 block text-[11px] mt-1">Maliyetli demoraj cezalarından kaçınmak için konteynerleri serbest bırakmalıyız.</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -891,95 +828,118 @@
                                 </div>
                             </div>
 
-                            <!-- 3. Story Library Preview (89 Books) -->
+                            <!-- SCREEN 3: HİKAYE (89 KİTAP) -->
                             <div id="view-story" class="space-y-6 hidden">
-                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
-                                        <span class="text-[9px] font-black text-emerald-400 bg-emerald-950/50 border border-emerald-500/25 px-2.5 py-1 rounded-md font-mono">89 SESLİ KİTAP • 4 ZORLUK SEVİYESİ</span>
-                                        <h3 class="text-lg font-black text-white mt-2">Çift Dilli Okuma &amp; Sesli Dinleme Modülü</h3>
+                                        <h3 class="font-display text-lg font-bold text-white">89 Sesli, Çift Dilli Hikaye Kütüphanesi</h3>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Çok Kolay (10 sayfa) seviyesinden Zor (30+ sayfa) eserlere kadar yan yana İngilizce-Türkçe okuma.</p>
                                     </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <button onclick="updatePreviewStory(0)" id="story-btn-0" class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500 text-emerald-400 text-[9px] font-black uppercase cursor-pointer">Çok Kolay (10 Syf)</button>
-                                        <button onclick="updatePreviewStory(1)" id="story-btn-1" class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer">Orta (25 Syf)</button>
-                                        <button onclick="updatePreviewStory(2)" id="story-btn-2" class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer">Zor (30+ Syf)</button>
+                                    <div class="flex items-center gap-1 p-1 rounded-lg bg-obsidian-950 border border-zinc-800">
+                                        <button type="button" onclick="updatePreviewStory(0)" id="story-btn-0" class="px-2.5 py-1 rounded-md bg-zinc-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap">Çok Kolay</button>
+                                        <button type="button" onclick="updatePreviewStory(1)" id="story-btn-1" class="px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap">Orta</button>
+                                        <button type="button" onclick="updatePreviewStory(2)" id="story-btn-2" class="px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap">Zor</button>
                                     </div>
                                 </div>
 
-                                <div class="bg-zinc-900/60 border border-zinc-800 p-5 rounded-2xl space-y-4 text-left">
-                                    <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                                <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-5 sm:p-6 space-y-4">
+                                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-800">
                                         <div>
-                                            <span id="story-level-badge" class="text-[9px] font-mono font-black text-emerald-400 uppercase tracking-wider">YENİ BAŞLAYANLAR İÇİN • SAYFA 1/10</span>
-                                            <h4 id="story-title" class="text-base font-black text-white">The Tortoise and the Hare (Kaplumbağa ile Tavşan)</h4>
+                                            <span id="story-level-badge" class="font-mono text-[11px] text-orange-400 block">ÇOK KOLAY · SAYFA 1/10</span>
+                                            <h4 id="story-title" class="font-display text-base font-bold text-white mt-0.5">The Tortoise and the Hare (Kaplumbağa ile Tavşan)</h4>
                                         </div>
-                                        <button type="button" onclick="speakCurrentStory()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-600/30 transition cursor-pointer shrink-0">
-                                            🔊 Sesli Dinle
+                                        <button type="button" onclick="speakCurrentStory()" class="px-3.5 py-1.5 rounded-lg border border-zinc-700 hover:border-orange-500 text-xs font-semibold text-white transition-colors cursor-pointer">
+                                            Sesli Dinle
                                         </button>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 space-y-1.5">
-                                            <span class="text-[9px] font-mono uppercase text-orange-400 font-bold">İngilizce Metin</span>
-                                            <p id="story-en" class="text-xs text-zinc-200 leading-relaxed font-medium">
+                                        <div class="rounded-xl border border-zinc-800 bg-obsidian-900 p-4 space-y-1.5">
+                                            <span class="font-mono text-[10px] text-orange-400">ENGLISH</span>
+                                            <p id="story-en" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
                                                 "Slow and steady wins the race," said the tortoise calmly as he checked his route schedule step by step without skipping a single checkpoint.
                                             </p>
                                         </div>
-                                        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 space-y-1.5">
-                                            <span class="text-[9px] font-mono uppercase text-emerald-400 font-bold">Türkçe Çeviri</span>
-                                            <p id="story-tr" class="text-xs text-zinc-300 leading-relaxed">
+                                        <div class="rounded-xl border border-zinc-800 bg-obsidian-900 p-4 space-y-1.5">
+                                            <span class="font-mono text-[10px] text-zinc-400">TÜRKÇE</span>
+                                            <p id="story-tr" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                                                 "Yavaş ve istikrarlı olan yarışı kazanır," dedi kaplumbağa, tek bir kontrol noktasını bile atlamadan rota planını adım adım gözden geçirirken.
                                             </p>
                                         </div>
                                     </div>
-                                    <p class="text-[10px] text-zinc-500 italic">
-                                        💡 Gerçek uygulamada 89 eserin tamamında kelime üzeri çeviri, okuma ilerlemesi ve otomatik XP ödülü aktiftir.
-                                    </p>
                                 </div>
                             </div>
 
-                            <!-- 4. Simulator -->
+                            <!-- SCREEN 4: SESLİ AI & YAZIŞMA -->
                             <div id="view-sim" class="space-y-6 hidden">
-                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
-                                        <span class="text-[9px] font-black text-sky-400 bg-sky-950/50 border border-sky-500/25 px-2.5 py-1 rounded-md font-mono">SESLİ DEĞERLENDİRME &amp; KRİZ YÖNETİMİ</span>
-                                        <h3 class="text-lg font-black text-white mt-2">Yapay Zeka Konuşma Simülatörü</h3>
+                                        <h3 class="font-display text-lg font-bold text-white">Sesli Simülatör ve Kurumsal Yazışma Laboratuvarı</h3>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Başlangıç depo diyaloglarından üst seviye gümrük ve demurrage krizlerine kadar gerçek zamanlı AI geri bildirimi.</p>
                                     </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <button onclick="updatePreviewScenario(0)" id="scen-btn-0" class="px-2.5 py-1 rounded bg-sky-500/10 border border-sky-500 text-sky-400 text-[9px] font-black uppercase cursor-pointer">Başlangıç: Depo</button>
-                                        <button onclick="updatePreviewScenario(1)" id="scen-btn-1" class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer">Orta: Gümrük Evrağı</button>
-                                        <button onclick="updatePreviewScenario(2)" id="scen-btn-2" class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer">Üst Seviye: Kriz</button>
+                                    <div class="flex items-center gap-1 p-1 rounded-lg bg-obsidian-950 border border-zinc-800">
+                                        <button type="button" onclick="updatePreviewScenario(0)" id="scen-btn-0" class="px-2.5 py-1 rounded-md bg-zinc-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap">Depo</button>
+                                        <button type="button" onclick="updatePreviewScenario(1)" id="scen-btn-1" class="px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap">Gümrük</button>
+                                        <button type="button" onclick="updatePreviewScenario(2)" id="scen-btn-2" class="px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap">Kriz</button>
                                     </div>
                                 </div>
 
-                                <div class="bg-zinc-900/60 border border-zinc-800 p-5 rounded-xl space-y-4">
-                                    <div class="flex gap-3 text-left">
-                                        <div class="w-8 h-8 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center shrink-0">
-                                            <span id="sim-speaker-emoji" class="text-sm">🏭</span>
+                                <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-5 space-y-4">
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-900 p-4 text-left">
+                                        <span id="sim-speaker-name" class="font-mono text-[11px] text-orange-400 block mb-1">Depo Sevk Sorumlusu (Başlangıç)</span>
+                                        <p id="sim-speaker-text" class="text-xs sm:text-sm text-zinc-200">"Good morning! Are the export pallets ready at Loading Dock 4 with the packing list?"</p>
+                                    </div>
+                                    <div class="rounded-xl border border-zinc-700 bg-white text-zinc-950 p-4 text-left">
+                                        <span class="font-mono text-[11px] text-zinc-500 block mb-1">SİZİN YANITINIZ (SESLİ TRANSKRİPT)</span>
+                                        <p id="sim-user-text" class="text-xs sm:text-sm font-medium">"Yes, all 24 pallets are shrink-wrapped at Dock 4 and the packing list is attached to the shipment."</p>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-zinc-800 text-xs">
+                                        <p id="sim-feedback" class="text-zinc-300">
+                                            'shrink-wrapped' ve 'packing list' ifadelerini depo operasyon diline tam uygun kullandınız.
+                                        </p>
+                                        <span id="sim-user-score" class="font-mono font-bold text-orange-400 whitespace-nowrap tabular-nums">%95 BAŞARI</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 5: BULMACA & SERTİFİKA -->
+                            <div id="view-cert" class="space-y-6 hidden">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <h3 class="font-display text-lg font-bold text-white">Kelime Bulmacası ve Dijital Başarı Sertifikası</h3>
+                                        <p class="text-xs text-zinc-400 mt-0.5">Terim refleksinizi eşleştirme oyunuyla hızlandırın, Sınav Modu sonunda indirilebilir başarı kartınızı alın.</p>
+                                    </div>
+                                    <a href="https://lojilngo.onrender.com/?tab=quiz" class="text-xs font-semibold text-orange-400 hover:text-orange-300 whitespace-nowrap">Sınav Moduna Git →</a>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <!-- Interactive Mini Match Visual -->
+                                    <div class="rounded-xl border border-zinc-800 bg-obsidian-950 p-5 space-y-3">
+                                        <div class="flex items-center justify-between text-xs text-zinc-400">
+                                            <span>Bulmaca Eşleştirme Örneği</span>
+                                            <span id="match-status-text" class="font-mono text-orange-400">Bir çift seçin</span>
                                         </div>
-                                        <div class="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl rounded-tl-none max-w-[85%]">
-                                            <span id="sim-speaker-name" class="block text-[8px] font-black uppercase tracking-wider mb-0.5 text-sky-400 font-mono">Depo Sevk Sorumlusu</span>
-                                            <p id="sim-speaker-text" class="text-xs text-zinc-300 leading-relaxed font-medium">"Good morning! Are the export pallets ready at Loading Dock 4 with the packing list?"</p>
+                                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                            <button type="button" onclick="demoMatchPair(this, 'bl')" class="px-3 py-2.5 rounded-lg border border-zinc-800 bg-obsidian-900 hover:border-orange-500 text-white text-left font-medium cursor-pointer">Bill of Lading</button>
+                                            <button type="button" onclick="demoMatchPair(this, 'bl')" class="px-3 py-2.5 rounded-lg border border-zinc-800 bg-obsidian-900 hover:border-orange-500 text-zinc-300 text-left cursor-pointer">Konşimento</button>
+                                            <button type="button" onclick="demoMatchPair(this, 'cc')" class="px-3 py-2.5 rounded-lg border border-zinc-800 bg-obsidian-900 hover:border-orange-500 text-white text-left font-medium cursor-pointer">Customs Clearance</button>
+                                            <button type="button" onclick="demoMatchPair(this, 'cc')" class="px-3 py-2.5 rounded-lg border border-zinc-800 bg-obsidian-900 hover:border-orange-500 text-zinc-300 text-left cursor-pointer">Gümrükleme</button>
                                         </div>
                                     </div>
 
-                                    <div class="flex gap-3 justify-end text-right">
-                                        <div class="bg-gradient-to-r from-orange-600/10 to-amber-600/10 border border-orange-500/25 p-3.5 rounded-xl rounded-tr-none max-w-[85%]">
-                                            <span class="block text-[8px] font-black text-orange-400 uppercase tracking-widest font-mono mb-0.5">SİZİN SESLİ YANITINIZ (TRANSKRİPT)</span>
-                                            <p id="sim-user-text" class="text-xs text-zinc-100 font-medium">"Yes, all 24 pallets are shrink-wrapped at Dock 4 and the packing list is attached to the shipment."</p>
+                                    <!-- Digital Achievement Card Visual -->
+                                    <div class="rounded-xl border border-zinc-700 bg-white text-zinc-950 p-5 flex flex-col justify-between space-y-4">
+                                        <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+                                            <span class="font-display font-extrabold text-sm">Loji<span class="text-orange-600">lingo</span> Akademi</span>
+                                            <span class="font-mono text-[11px] text-zinc-500">SERTİFİKA #2026</span>
                                         </div>
-                                        <div class="w-8 h-8 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
-                                            <span class="text-xs">🎤</span>
+                                        <div>
+                                            <span class="text-[11px] text-zinc-500 block">DİJİTAL BAŞARI KARTI</span>
+                                            <div class="font-display text-lg font-extrabold mt-0.5">Lojistik İngilizcesi Yeterlilik</div>
+                                            <p class="text-xs text-zinc-600 mt-1">Sınav Puanı: <strong class="font-mono tabular-nums">92 / 100</strong> · PNG olarak indirilebilir</p>
                                         </div>
-                                    </div>
-
-                                    <div class="bg-emerald-950/25 border border-emerald-500/20 p-4 rounded-xl flex items-start gap-3 text-left">
-                                        <span class="text-emerald-400 text-sm mt-0.5">🤖</span>
-                                        <div class="space-y-1">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-[8px] font-black text-emerald-400 uppercase tracking-widest font-mono">YAPAY ZEKA ANALİZ SONUCU</span>
-                                                <span id="sim-user-score" class="bg-emerald-500 text-zinc-950 font-black text-[9px] px-1.5 py-0.5 rounded font-mono">95% TELAFFUZ SKORU</span>
-                                            </div>
-                                            <p id="sim-feedback" class="text-[10px] text-zinc-300">
-                                                "Net ve akıcı! 'shrink-wrapped' ve 'packing list' ifadelerini depo operasyon diline tam uygun kullandınız."
-                                            </p>
+                                        <div class="text-[11px] font-mono text-zinc-500 flex items-center justify-between pt-2 border-t border-zinc-200">
+                                            <span>Freight &amp; Customs Track</span>
+                                            <span class="text-orange-600 font-bold">Onaylı</span>
                                         </div>
                                     </div>
                                 </div>
@@ -990,265 +950,454 @@
             </div>
         </section>
 
-        <!-- LEARNING FLOW: HOW IT WORKS -->
-        <section id="nasil-calisir" class="py-20 max-w-7xl mx-auto px-4 md:px-8 border-b border-zinc-900">
-            <div class="text-center mb-14 space-y-3">
-                <span class="text-[9px] font-black tracking-widest text-amber-400 bg-amber-950/40 border border-amber-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                    4 ADIMDA EĞİTİM METODOLOJİSİ
-                </span>
-                <h2 class="text-3xl font-black text-white tracking-tight">Lojilingo ile Nasıl İlerlersiniz?</h2>
-            </div>
+        <!-- SECTION 4: ALL 9 MODULES ARCHITECTURAL GRID (CLEAN BLACK & WHITE) -->
+        <section id="moduller" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 text-left">
+                    <div class="max-w-2xl space-y-2.5">
+                        <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                            Uygulama İçi Mimari <span aria-hidden="true">·</span> Sol Menüdeki 9 Bölüm
+                        </p>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white text-balance">
+                            Tek Platformda 9 Entegre Eğitim Modülü
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
+                        İstediğiniz modüle tıklayarak canlı uygulamada doğrudan ilgili ekrana geçebilirsiniz.
+                    </p>
+                </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                <div class="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <span class="text-xs font-mono font-black text-orange-500">ADIM 01</span>
-                    <h3 class="text-base font-black text-white">Kelime &amp; Okuma Temeli</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">SM-2 kartları ve 89 sesli hikayeyle temel terimlerden karmaşık operasyon sözlüğüne geçin.</p>
-                </div>
-                <div class="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <span class="text-xs font-mono font-black text-emerald-400">ADIM 02</span>
-                    <h3 class="text-base font-black text-white">Telaffuz &amp; Simülatör</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Pratik Yap ve Sesli Simülatör ile gümrük, liman ve acente diyaloglarını mikrofonla çalışın.</p>
-                </div>
-                <div class="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <span class="text-xs font-mono font-black text-sky-400">ADIM 03</span>
-                    <h3 class="text-base font-black text-white">E-Posta &amp; Bulmaca</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Yazışma modülünde profesyonel navlun/kriz mailleri yazın, Bulmaca oyunuyla hızınızı test edin.</p>
-                </div>
-                <div class="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <span class="text-xs font-mono font-black text-pink-400">ADIM 04</span>
-                    <h3 class="text-base font-black text-white">Sınav &amp; Sertifika</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Sınav Modunu tamamlayıp adınıza özel Dijital Başarı Kartını indirin ve kariyerinizde paylaşın.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200 dark:border-zinc-800">
+                    <!-- 01 Pano -->
+                    <a href="https://lojilngo.onrender.com/?tab=dashboard" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">01 · Pano</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Performans ve Rütbe Merkezi</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">XP puanı, günlük seri, seviye haritası ve haftalık çalışma grafikleri tek ekranda.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Panoyu Aç →</span>
+                    </a>
+
+                    <!-- 02 Kelimeler -->
+                    <a href="https://lojilngo.onrender.com/?tab=cards" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">02 · Kelimeler</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">SM-2 Akıllı Kelime Kartları</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Aralıklı tekrar algoritması ve sesli telaffuz ile kalıcı lojistik terminolojisi.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Kartları Aç →</span>
+                    </a>
+
+                    <!-- 03 Hikaye -->
+                    <a href="https://lojilngo.onrender.com/?tab=story" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">03 · Hikaye (89 Kitap)</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Çift Dilli Sesli Kütüphane</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Çok Kolay, Kolay, Orta ve Zor seviyelerde 89 sesli İngilizce-Türkçe kitap.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Kütüphaneyi Aç →</span>
+                    </a>
+
+                    <!-- 04 Yazışma -->
+                    <a href="https://lojilngo.onrender.com/?tab=email" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">04 · Yazışma</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Kurumsal E-Posta Akademisi</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Navlun teklifi, booking teyidi ve demurrage maillerinde anlık AI puanlama.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Yazışmayı Aç →</span>
+                    </a>
+
+                    <!-- 05 Simülatör -->
+                    <a href="https://lojilngo.onrender.com/?tab=phone" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">05 · Simülatör</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Sesli ve Saha Mesaj Koçu</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Gümrük memuru, depo amiri ve acentelerle sesli rol yapma senaryoları.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Simülatörü Aç →</span>
+                    </a>
+
+                    <!-- 06 Pratik Yap -->
+                    <a href="https://lojilngo.onrender.com/?tab=practice" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">06 · Pratik Yap</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Telaffuz ve Sesli Tekrar</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Sektör cümlelerini mikrofondan okuyarak vurgu ve doğruluk analizi alın.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Pratiği Aç →</span>
+                    </a>
+
+                    <!-- 07 Bulmaca -->
+                    <a href="https://lojilngo.onrender.com/?tab=match" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">07 · Bulmaca</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Zamana Karşı Eşleştirme</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">İngilizce-Türkçe terim eşleştirmeleriyle hızlı hatırlama refleksi kazanın.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Bulmacayı Aç →</span>
+                    </a>
+
+                    <!-- 08 Sınav Modu -->
+                    <a href="https://lojilngo.onrender.com/?tab=quiz" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">08 · Sınav Modu</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Ölçme Testi ve Başarı Kartı</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Bilginizi test edin ve adınıza özel Dijital Başarı Sertifikanızı indirin.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Sınavı Aç →</span>
+                    </a>
+
+                    <!-- 09 Yönetici -->
+                    <a href="https://lojilngo.onrender.com/" class="group p-6 sm:p-7 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 hover:bg-zinc-50 dark:hover:bg-obsidian-900 transition-colors flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-xs text-zinc-400 group-hover:text-orange-500 transition-colors">09 · Yönetici</span>
+                            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Kurumsal Takip Paneli</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Eğitmenler ve şirketler için kullanıcı gelişimi ve kelime havuzu yönetimi.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">Uygulamaya Git →</span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- SITE HARİTASI -->
-        <section id="site-haritasi" class="py-20 max-w-7xl mx-auto px-4 md:px-8 border-b border-zinc-900">
-            <div class="text-center mb-14 space-y-3">
-                <span class="text-[9px] font-black tracking-widest text-amber-500 bg-amber-950/40 border border-amber-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                    PLATFORM MİMARİSİ
-                </span>
-                <h2 class="text-3xl font-black text-white tracking-tight">Lojilingo Modül ve İçerik Haritası</h2>
-                <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
-                    Canlı uygulamadaki tüm eğitim modülleri, sektör uzmanlık alanları ve teknik bağlantılar.
-                </p>
-            </div>
+        <!-- SECTION 5: 4-STEP METHODOLOGY + FAQ + CLOSING INVITATION -->
+        <section id="sss" class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
-                <div class="space-y-4">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-orange-500 border-b border-zinc-900 pb-2">1. Çekirdek Eğitim Modülleri</h3>
-                    <ul class="space-y-2.5 text-xs text-zinc-400 font-medium">
-                        <li><a href="https://lojilngo.onrender.com/?tab=dashboard" class="hover:text-white transition-colors">📊 Pano &amp; Seviye Haritası</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=cards" class="hover:text-white transition-colors">🗂️ Kelimeler (SM-2 Kartlar)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=story" class="hover:text-white transition-colors">📖 Hikaye Kütüphanesi (89 Kitap)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=email" class="hover:text-white transition-colors">✉️ Yazışma (E-Posta Akademisi)</a></li>
-                    </ul>
+                <!-- 4-Step Compact Methodology Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-16 border-b border-zinc-200 dark:border-zinc-800/80 text-left">
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">Adım 01</span>
+                        <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Temel Kurun</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">SM-2 kartları ve 89 hikaye ile sektörel sözlüğe hakim olun.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">Adım 02</span>
+                        <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Sesli Pratik Yapın</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Gümrük ve depo senaryolarında mikrofondan konuşarak akıcılık kazanın.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">Adım 03</span>
+                        <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Yazışma ve Hız</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Kurumsal e-posta ve bulmaca alıştırmalarıyla refleksinizi pekiştirin.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">Adım 04</span>
+                        <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white">Yetkinliği Belgeleyin</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Sınav modunu tamamlayıp Dijital Başarı Kartınızı indirin.</p>
+                    </div>
                 </div>
 
-                <div class="space-y-4">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-emerald-400 border-b border-zinc-900 pb-2">2. Sesli &amp; İnteraktif Pratik</h3>
-                    <ul class="space-y-2.5 text-xs text-zinc-400 font-medium">
-                        <li><a href="https://lojilngo.onrender.com/?tab=phone" class="hover:text-white transition-colors">🎙️ Simülatör (Sesli &amp; Saha AI)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=practice" class="hover:text-white transition-colors">🔊 Pratik Yap (Telaffuz Tekrarı)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=match" class="hover:text-white transition-colors">🧩 Bulmaca (Kelime Eşleştirme)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=quiz" class="hover:text-white transition-colors">🧠 Sınav Modu &amp; Başarı Kartı</a></li>
-                    </ul>
-                </div>
-
-                <div class="space-y-4">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-sky-400 border-b border-zinc-900 pb-2">3. Sektörel Uzmanlık Alanları</h3>
-                    <ul class="space-y-2.5 text-xs text-zinc-400 font-medium">
-                        <li><a href="https://lojilngo.onrender.com/?tab=cards" class="hover:text-white transition-colors">🚢 Denizyolu &amp; Liman Operasyonları</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=cards" class="hover:text-white transition-colors">🚛 Karayolu, CMR &amp; Transit Taşıma</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=phone" class="hover:text-white transition-colors">🛂 Gümrük &amp; Sınır Kontrol Diyalogları</a></li>
-                        <li><a href="https://lojilngo.onrender.com/?tab=email" class="hover:text-white transition-colors">💼 Incoterms 2020 &amp; Dış Ticaret</a></li>
-                    </ul>
-                </div>
-
-                <div class="space-y-4">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-purple-400 border-b border-zinc-900 pb-2">4. Yönetim &amp; Bağlantılar</h3>
-                    <ul class="space-y-2.5 text-xs text-zinc-400 font-medium">
-                        <li><a href="https://lojilngo.onrender.com/" class="hover:text-white transition-colors">🛡️ Yönetici Paneli (Kurumsal)</a></li>
-                        <li><a href="https://lojilngo.onrender.com/" class="hover:text-white transition-colors">🚀 Canlı Web &amp; PWA Uygulaması</a></li>
-                        <li><a href="https://github.com/Lojilingo/Lojilingo" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">💻 GitHub Tanıtım Deposu</a></li>
-                        <li><a href="https://lojilingo.github.io/Lojilingo/sitemap.xml" class="hover:text-white transition-colors">🗺️ XML Site Haritası</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SSS (FAQ) -->
-        <section id="sss" class="py-24 bg-neutral-900/10">
-            <div class="max-w-4xl mx-auto px-6">
-                <div class="text-center mb-16 space-y-4">
-                    <span class="text-[9px] font-black tracking-widest text-orange-400 bg-orange-950/40 border border-orange-500/20 px-3.5 py-1.5 rounded-full uppercase">
-                        MERAK EDİLENLER
-                    </span>
-                    <h2 class="text-3xl font-black text-white tracking-tight">Sıkça Sorulan Sorular</h2>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-                        <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-zinc-800/40 transition-colors cursor-pointer">
-                            <span class="text-xs sm:text-sm font-black text-white">Yeni mezunum veya lojistik öğrencisiyim; benim için uygun mu?</span>
-                            <span id="faq-icon-0" class="text-zinc-400 text-lg font-bold">+</span>
-                        </button>
-                        <div id="faq-content-0" class="border-t border-zinc-800/60 hidden">
-                            <p class="px-6 py-5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                Kesinlikle. Lojilingo, yeni mezunlar ve kendini geliştirmek isteyen adaylar için Çok Kolay ve Kolay seviye hikayeler, sesli telaffuz destekli temel terim kartları (Incoterms, CMR, Freight vb.) ve rehberli e-posta şablonları sunarak sektöre özgüvenle hazırlanmanızı sağlar.
-                            </p>
-                        </div>
+                <!-- Clean FAQ Split -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
+                    <div class="lg:col-span-4 space-y-3">
+                        <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Sıkça Sorulan Sorular</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white text-balance">
+                            Platform Hakkında Merak Edilenler
+                        </h2>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Hem yeni başlayan adaylar hem de aktif lojistik profesyonelleri için en çok sorulan detaylar.
+                        </p>
                     </div>
 
-                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-                        <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-zinc-800/40 transition-colors cursor-pointer">
-                            <span class="text-xs sm:text-sm font-black text-white">Sektörde aktif çalışan profesyoneller için üst seviye alıştırmalar var mı?</span>
-                            <span id="faq-icon-1" class="text-zinc-400 text-lg font-bold">+</span>
-                        </button>
-                        <div id="faq-content-1" class="border-t border-zinc-800/60 hidden">
-                            <p class="px-6 py-5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                Evet. Freight forwarder, gümrük müşaviri, ihracat/ithalat ve dispatch profesyonelleri için demurrage/discrepancy uyuşmazlıkları, sınır kapısı gümrük müfettişi diyalogları, kurumsal kriz e-postaları ve Orta–Zor seviye 25–40 sayfalık ileri okuma içerikleri bulunur.
-                            </p>
+                    <div class="lg:col-span-8 divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+                        <div>
+                            <button type="button" onclick="toggleFaq(0)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                                <span class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Yeni mezunum veya lojistik öğrencisiyim; benim için uygun mu?</span>
+                                <span id="faq-icon-0" class="font-mono text-lg text-zinc-400 shrink-0">+</span>
+                            </button>
+                            <div id="faq-content-0" class="pb-5 hidden">
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Evet. Lojilingo, yeni mezunlar ve kendini geliştirmek isteyen adaylar için Çok Kolay ve Kolay seviye hikayeler, sesli telaffuz destekli temel terim kartları (Incoterms, CMR, Freight) ve adım adım e-posta şablonları sunar.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-                        <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-zinc-800/40 transition-colors cursor-pointer">
-                            <span class="text-xs sm:text-sm font-black text-white">Hikaye modülünde kaç kitap ve hangi seviyeler bulunuyor?</span>
-                            <span id="faq-icon-2" class="text-zinc-400 text-lg font-bold">+</span>
-                        </button>
-                        <div id="faq-content-2" class="border-t border-zinc-800/60 hidden">
-                            <p class="px-6 py-5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                Kütüphanede Çok Kolay, Kolay, Orta ve Zor seviyelerde toplam 89 sesli kitap yer alır. Başlangıç kitapları 10–12 sayfa, orta ve ileri düzey eserler 25–40 sayfa aralığında çift dilli (İngilizce + Türkçe) olarak hazırlanmıştır.
-                            </p>
+                        <div>
+                            <button type="button" onclick="toggleFaq(1)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                                <span class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Sektörde çalışan profesyoneller için üst seviye alıştırmalar var mı?</span>
+                                <span id="faq-icon-1" class="font-mono text-lg text-zinc-400 shrink-0">+</span>
+                            </button>
+                            <div id="faq-content-1" class="pb-5 hidden">
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Evet. Freight forwarder, gümrük müşaviri, ihracat/ithalat ve dispatch profesyonelleri için demurrage/discrepancy uyuşmazlıkları, sınır kapısı gümrük müfettişi diyalogları, kurumsal kriz mailleri ve 25–40 sayfalık ileri okuma içerikleri bulunur.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-                        <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-zinc-800/40 transition-colors cursor-pointer">
-                            <span class="text-xs sm:text-sm font-black text-white">Telefonuma mobil uygulama gibi yükleyebilir miyim?</span>
-                            <span id="faq-icon-3" class="text-zinc-400 text-lg font-bold">+</span>
-                        </button>
-                        <div id="faq-content-3" class="border-t border-zinc-800/60 hidden">
-                            <p class="px-6 py-5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                Evet. Canlı uygulama (`lojilngo.onrender.com`) tam PWA desteğine sahiptir; Android ve iOS cihazlarda ana ekrana eklenerek tam ekran, alt sekmeli mobil uygulama deneyimiyle çalışır.
-                            </p>
+                        <div>
+                            <button type="button" onclick="toggleFaq(2)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                                <span class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Hikaye modülünde kaç kitap yer alıyor?</span>
+                                <span id="faq-icon-2" class="font-mono text-lg text-zinc-400 shrink-0">+</span>
+                            </button>
+                            <div id="faq-content-2" class="pb-5 hidden">
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Kütüphanede Çok Kolay, Kolay, Orta ve Zor seviyelerde toplam 89 sesli, çift dilli (İngilizce + Türkçe) kitap yer alır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="button" onclick="toggleFaq(3)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                                <span class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Telefonuma mobil uygulama gibi yükleyebilir miyim?</span>
+                                <span id="faq-icon-3" class="font-mono text-lg text-zinc-400 shrink-0">+</span>
+                            </button>
+                            <div id="faq-content-3" class="pb-5 hidden">
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Evet. Canlı uygulama tam PWA desteğine sahiptir; Android Chrome ve iOS Safari üzerinden ana ekrana eklenerek tam ekran, alt sekmeli mobil uygulama deneyimiyle çalışır.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CLOSING CTA -->
-        <section class="py-24 bg-gradient-to-t from-orange-950/20 to-transparent border-t border-zinc-900 text-center px-6 relative overflow-hidden">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/10 blur-[100px] rounded-full pointer-events-none -z-10"></div>
-            <div class="max-w-4xl mx-auto space-y-6">
-                <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+        <!-- CLOSING CONVERSION BAND (HIGH CONTRAST OBSIDIAN BLACK) -->
+        <section class="py-16 sm:py-20 bg-obsidian-950 text-white border-t border-zinc-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-balance">
                     Lojistik Kariyerinizde Dil Bariyerini Kaldırın
                 </h2>
-                <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
-                    İster ilk iş mülakatınıza hazırlanın ister küresel operasyonları yönetin; 9 modül ve 89 sesli kitapla hemen pratiğe başlayın.
+                <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                    İlk iş mülakatınızdan küresel operasyon yönetimine kadar 9 modül ve 89 sesli kitapla hemen pratiğe başlayın.
                 </p>
-                <div class="pt-4">
-                    <a href="https://lojilngo.onrender.com/"
-                       class="inline-flex px-10 py-5 bg-white hover:bg-zinc-100 text-zinc-950 rounded-2xl text-base sm:text-lg font-black transition-all transform hover:scale-105 active:scale-95 shadow-[0_10px_30px_rgba(255,255,255,0.15)] items-center justify-center gap-2">
-                        Hemen Başla (Ücretsiz)
-                        <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+                <div class="pt-2">
+                    <a href="https://lojilngo.onrender.com/?source=pwa"
+                       class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-white hover:bg-orange-500 text-zinc-950 hover:text-white text-sm font-bold transition-colors whitespace-nowrap">
+                        Ücretsiz Uygulamayı Başlat
+                        <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="py-16 bg-neutral-950 border-t border-zinc-900 text-zinc-600 text-[11px] space-y-8" role="contentinfo">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
-            <div>
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-widest mb-3">Lojilingo</h4>
-                <p class="text-[10px] text-zinc-500 leading-relaxed mb-4">Lojistik, taşımacılık, gümrük ve dış ticaret sektörü için eğitim amaçlı geliştirilmiş yapay zeka destekli İngilizce akademisi.</p>
-                <span class="text-[9px] text-orange-500 font-mono font-bold">Eğitim Odaklı Sektör Platformu</span>
+    <!-- QUIET EDITORIAL FOOTER -->
+    <footer class="py-12 bg-white dark:bg-obsidian-950 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400" role="contentinfo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
+            <div class="space-y-2">
+                <div class="font-display font-bold text-sm text-zinc-950 dark:text-white">Loji<span class="text-orange-500">lingo</span></div>
+                <p class="leading-relaxed max-w-xs">
+                    Lojistik, taşımacılık, gümrük ve dış ticaret sektörü için eğitim amaçlı geliştirilmiş İngilizce öğrenme platformu.
+                </p>
             </div>
-            <div>
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-widest mb-3">Hızlı Erişim</h4>
-                <ul class="space-y-2 text-[10px] text-zinc-500">
-                    <li><a href="#hedef-kitle" class="hover:text-white transition-colors">Yeni Mezun &amp; Pro Yolları</a></li>
-                    <li><a href="#moduller" class="hover:text-white transition-colors">9 Eğitim Modülü</a></li>
-                    <li><a href="#interaktif-sim" class="hover:text-white transition-colors">İnteraktif Önizleme</a></li>
-                    <li><a href="#sss" class="hover:text-white transition-colors">Sıkça Sorulan Sorular</a></li>
+            <div class="space-y-2">
+                <div class="font-semibold text-zinc-950 dark:text-white">Modüller</div>
+                <ul class="space-y-1.5">
+                    <li><a href="https://lojilngo.onrender.com/?tab=dashboard" class="hover:text-zinc-950 dark:hover:text-white">Pano · Kelimeler · Hikaye (89 Kitap)</a></li>
+                    <li><a href="https://lojilngo.onrender.com/?tab=email" class="hover:text-zinc-950 dark:hover:text-white">Yazışma · Simülatör · Pratik Yap</a></li>
+                    <li><a href="https://lojilngo.onrender.com/?tab=quiz" class="hover:text-zinc-950 dark:hover:text-white">Bulmaca · Sınav Modu · Yönetici</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-widest mb-3">Platform &amp; SEO</h4>
-                <ul class="space-y-2 text-[10px] text-zinc-500">
-                    <li><a href="https://lojilngo.onrender.com/" class="hover:text-white transition-colors">Canlı Akademi Uygulaması</a></li>
-                    <li><a href="https://github.com/Lojilingo/Lojilingo" class="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">GitHub Deposu</a></li>
-                    <li><a href="https://lojilingo.github.io/Lojilingo/sitemap.xml" class="hover:text-white transition-colors">Sitemap XML</a></li>
-                    <li><a href="https://lojilingo.github.io/Lojilingo/robots.txt" class="hover:text-white transition-colors">Robots.txt</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-widest mb-3">Destek &amp; Bilgilendirme</h4>
-                <ul class="space-y-2 text-[10px] text-zinc-500">
-                    <li><a href="#nasil-calisir" class="hover:text-white transition-colors">Eğitim Metodolojisi</a></li>
-                    <li><a href="#site-haritasi" class="hover:text-white transition-colors">Modül Haritası</a></li>
-                    <li><a href="#sss" class="hover:text-white transition-colors">Kullanım Bilgileri</a></li>
+            <div class="space-y-2">
+                <div class="font-semibold text-zinc-950 dark:text-white">Platform Bağlantıları</div>
+                <ul class="space-y-1.5">
+                    <li><a href="https://lojilngo.onrender.com/" class="hover:text-zinc-950 dark:hover:text-white">Canlı Web &amp; Mobil Uygulama</a></li>
+                    <li><a href="https://github.com/Lojilingo/Lojilingo" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">GitHub Deposu</a></li>
+                    <li><a href="https://lojilingo.github.io/Lojilingo/sitemap.xml" class="hover:text-zinc-950 dark:hover:text-white">Sitemap XML</a> <span aria-hidden="true">·</span> <a href="https://lojilingo.github.io/Lojilingo/robots.txt" class="hover:text-zinc-950 dark:hover:text-white">Robots.txt</a></li>
                 </ul>
             </div>
         </div>
-
-        <div class="border-t border-zinc-900 pt-8 text-center space-y-2 px-4">
-            <p>© 2026 Lojilingo. Lojistik ve Taşımacılık Sektörüne Özel Eğitim Amaçlı İngilizce Akademisi.</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
+            <span>© 2026 Lojilingo. Lojistik Sektörüne Özel Eğitim Akademisi.</span>
+            <span>Web &amp; Kurulabilir PWA</span>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT (INTERACTIVE PREVIEW + SPEECH + PWA) -->
+    <!-- JAVASCRIPT (THEME SWITCH + HERO DEVICE PREVIEW + INTERACTIVE STUDIO + SPEECH + PWA) -->
     <script>
+        function setShowcaseTheme(mode) {
+            const root = document.documentElement;
+            const lightBtn = document.getElementById('theme-btn-light');
+            const darkBtn = document.getElementById('theme-btn-dark');
+            if (mode === 'dark') {
+                root.classList.add('dark');
+                darkBtn.className = "px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-zinc-950 text-white shadow-sm";
+                lightBtn.className = "px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer text-zinc-400";
+            } else {
+                root.classList.remove('dark');
+                lightBtn.className = "px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-white text-zinc-950 shadow-sm";
+                darkBtn.className = "px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer text-zinc-600";
+            }
+            try { localStorage.setItem('lojilingo_showcase_theme', mode); } catch (e) {}
+        }
+
+        if (document.documentElement.classList.contains('dark')) {
+            setShowcaseTheme('dark');
+        }
+
+        const HERO_SCREEN_VIEWS = {
+            pano: `
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Operasyon Özeti</p>
+                        <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Haftalık Gelişim ve Seri</h2>
+                    </div>
+                    <span class="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400 tabular-nums">12 Gün Seri</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                        <span class="text-[10px] text-zinc-500 block">Terim Hafızası</span>
+                        <span class="font-mono text-lg font-bold text-zinc-950 dark:text-white tabular-nums mt-0.5 block">184</span>
+                    </div>
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                        <span class="text-[10px] text-zinc-500 block">Okunan Sayfa</span>
+                        <span class="font-mono text-lg font-bold text-zinc-950 dark:text-white tabular-nums mt-0.5 block">76</span>
+                    </div>
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                        <span class="text-[10px] text-zinc-500 block">Simülasyon</span>
+                        <span class="font-mono text-lg font-bold text-orange-600 dark:text-orange-400 tabular-nums mt-0.5 block">%94</span>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between text-[11px] text-zinc-500 mb-2">
+                        <span>XP &amp; Kelime İlerlemesi</span>
+                        <span class="font-mono tabular-nums text-zinc-700 dark:text-zinc-300">Son 7 Gün</span>
+                    </div>
+                    <svg viewBox="0 0 360 95" class="w-full h-24 overflow-visible">
+                        <line x1="0" y1="22" x2="360" y2="22" stroke="currentColor" class="text-zinc-200 dark:text-zinc-800" stroke-dasharray="3 3" />
+                        <line x1="0" y1="54" x2="360" y2="54" stroke="currentColor" class="text-zinc-200 dark:text-zinc-800" stroke-dasharray="3 3" />
+                        <path d="M0,78 C55,70 85,48 135,52 C185,56 225,26 275,30 C315,34 335,14 360,12" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="360" cy="12" r="4" fill="#f97316" />
+                    </svg>
+                </div>
+            `,
+            kelimeler: `
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">SM-2 Akıllı Kartlar</p>
+                        <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Bill of Lading (B/L)</h2>
+                    </div>
+                    <span class="font-mono text-xs text-orange-600 dark:text-orange-400">Denizyolu</span>
+                </div>
+                <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 space-y-3">
+                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">Taşıyıcı ile yükleyici arasındaki denizyolu taşıma sözleşmesi ve malın mülkiyetini temsil eden kıymetli evrak.</p>
+                    <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs text-zinc-500 italic">
+                        "Please endorse the original Bill of Lading before cargo release."
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs text-center">
+                    <div class="py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 text-zinc-500">Zor · 1 Gün</div>
+                    <div class="py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-950 text-zinc-900 dark:text-white font-semibold">Orta · 4 Gün</div>
+                    <div class="py-2 rounded-lg bg-orange-600 text-white font-semibold">Kolay · 9 Gün</div>
+                </div>
+            `,
+            hikaye: `
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">89 Sesli Kitap Kütüphanesi</p>
+                        <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Sinbad the Sailor · Orta Seviye</h2>
+                    </div>
+                    <span class="font-mono text-xs text-orange-600 dark:text-orange-400 tabular-nums">12 / 25</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                        Sinbad inspected every cargo manifest and secured the crates below deck before departure.
+                    </div>
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Sinbad yola çıkmadan önce her kargo manifestosunu denetledi ve sandıkları güverte altına sabitledi.
+                    </div>
+                </div>
+            `,
+            yazisma: `
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Kurumsal E-Posta Akademisi</p>
+                        <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Konu: 40'HC FOB Navlun Talebi</h2>
+                    </div>
+                    <span class="font-mono text-xs text-orange-600 dark:text-orange-400 tabular-nums">AI Puan: 93</span>
+                </div>
+                <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                        Dear Partner, could you share your all-in ocean freight quotation from Ambarlı to Rotterdam for 2x40'HC containers?
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 text-zinc-500">
+                        AI Geri Bildirim: 'all-in ocean freight' ve liman kodu netliği kurumsal standartta.
+                    </div>
+                </div>
+            `,
+            simulator: `
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Sesli Konuşma Simülatörü</p>
+                        <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-0.5">Rotterdam Gümrük Kontrolü</h2>
+                    </div>
+                    <span class="font-mono text-xs text-orange-600 dark:text-orange-400 tabular-nums">Canlı Ses</span>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                    <div class="bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5 text-zinc-700 dark:text-zinc-300">
+                        "Your transit seal log shows a discrepancy. Please clarify."
+                    </div>
+                    <div class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 rounded-xl p-3.5 font-medium">
+                        "Our customs broker is issuing an amended T1 certificate right now."
+                    </div>
+                </div>
+            `
+        };
+
+        function heroSelectDeviceScreen(key) {
+            const container = document.getElementById('hero-screen-content');
+            if (container && HERO_SCREEN_VIEWS[key]) {
+                container.innerHTML = HERO_SCREEN_VIEWS[key];
+            }
+            ['pano', 'kelimeler', 'hikaye', 'yazisma', 'simulator'].forEach(k => {
+                const btn = document.getElementById('hero-side-' + k);
+                if (!btn) return;
+                if (k === key) {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-obsidian-850 text-orange-600 dark:text-orange-400 flex items-center justify-between cursor-pointer";
+                } else {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer";
+                }
+            });
+        }
+
         const PREVIEW_WORDS_DATA = [
             {
                 term: "Demurrage",
                 phonetic: "/dɪˈmʌrɪdʒ/",
-                category: "Kategori: Liman Operasyonu",
-                meaning: "Alıcının veya taşıyıcının tır, gemi veya konteyneri anlaşılan serbest süreden (free time) fazla tutması nedeniyle ödediği gecikme cezasıdır.",
+                category: "Liman Operasyonu",
+                meaning: "Alıcının veya taşıyıcının konteyneri anlaşılan serbest süreden fazla tutması nedeniyle ödediği bekleme cezasıdır.",
                 example: "We must release the containers to avoid costly demurrage.",
                 exampleTr: "Maliyetli demoraj cezalarından kaçınmak için konteynerleri serbest bırakmalıyız.",
-                id: "TERİM KARTI #24"
+                id: "KART #24"
             },
             {
                 term: "Incoterms",
                 phonetic: "/ˈɪŋkoʊtɜːrmz/",
-                category: "Kategori: Dış Ticaret Sözleşmeleri",
-                meaning: "Uluslararası Ticaret Odası (ICC) tarafından belirlenen, alıcı ve satıcı arasındaki maliyet, risk ve sorumluluk paylaşımını tanımlayan küresel teslim şekilleridir.",
+                category: "Dış Ticaret Sözleşmeleri",
+                meaning: "Alıcı ve satıcı arasındaki maliyet, risk ve sorumluluk paylaşımını tanımlayan küresel teslim şekilleridir.",
                 example: "Please specify the Incoterms in your commercial invoice, is it FOB or CIF?",
                 exampleTr: "Lütfen ticari faturanızda teslim şeklini belirtin, FOB mu yoksa CIF mi?",
-                id: "TERİM KARTI #42"
+                id: "KART #42"
             },
             {
                 term: "CMR Waybill",
                 phonetic: "/ˌsiː em ˈɑːr ˈweɪbɪl/",
-                category: "Kategori: Karayolu Taşımacılığı",
-                meaning: "Uluslararası karayolu taşımacılığında gönderici, taşıyıcı ve alıcı arasındaki sorumlulukları belirleyen, taşınan mallar için düzenlenen resmi karayolu taşıma senedidir.",
+                category: "Karayolu Taşımacılığı",
+                meaning: "Uluslararası karayolu taşımacılığında gönderici, taşıyıcı ve alıcı arasındaki sorumlulukları belirleyen resmi taşıma senedidir.",
                 example: "The truck driver must carry the stamped CMR Waybill throughout the transit.",
                 exampleTr: "Tır sürücüsü tüm transit geçiş boyunca damgalı CMR yol belgesini taşımalıdır.",
-                id: "TERİM KARTI #18"
+                id: "KART #18"
             }
         ];
 
         const PREVIEW_STORIES_DATA = [
             {
-                badge: "YENİ BAŞLAYANLAR • ÇOK KOLAY • SAYFA 1/10",
+                badge: "ÇOK KOLAY · SAYFA 1/10",
                 title: "The Tortoise and the Hare (Kaplumbağa ile Tavşan)",
                 en: "\"Slow and steady wins the race,\" said the tortoise calmly as he checked his route schedule step by step without skipping a single checkpoint.",
                 tr: "\"Yavaş ve istikrarlı olan yarışı kazanır,\" dedi kaplumbağa, tek bir kontrol noktasını bile atlamadan rota planını adım adım gözden geçirirken."
             },
             {
-                badge: "ORTA SEVİYE • KLASİK & OPERASYON • SAYFA 12/25",
+                badge: "ORTA SEVİYE · SAYFA 12/25",
                 title: "Sinbad the Sailor (Denizci Sinbad)",
                 en: "Before setting sail across the uncharted sea, Sinbad inspected every cargo manifest, secured the timber crates below deck, and briefed his harbor crew.",
                 tr: "Haritalanmamış denizlere açılmadan önce Sinbad her kargo manifestosunu denetledi, ahşap sandıkları güverte altına sabitledi ve liman ekibine brifing verdi."
             },
             {
-                badge: "ÜST SEVİYE • ZOR • SAYFA 18/30",
+                badge: "ZOR SEVİYE · SAYFA 18/30",
                 title: "The Odyssey (Odysseia)",
                 en: "Navigating through narrow maritime straits demanded unwavering coordination, contingency routing, and precise communication between every vessel in the fleet.",
                 tr: "Dar deniz boğazlarından geçmek; sarsılmaz bir koordinasyon, acil durum rota planlaması ve filodaki her gemi arasında kusursuz iletişim gerektiriyordu."
@@ -1257,46 +1406,52 @@
 
         const PREVIEW_SCENARIOS_DATA = [
             {
-                speakerEmoji: "🏭",
                 speakerName: "Depo Sevk Sorumlusu (Başlangıç)",
                 speakerText: "Good morning! Are the export pallets ready at Loading Dock 4 with the packing list?",
                 userText: "Yes, all 24 pallets are shrink-wrapped at Dock 4 and the packing list is attached to the shipment.",
-                aiFeedback: "Net ve akıcı! 'shrink-wrapped' ve 'packing list' ifadelerini depo operasyon diline tam uygun kullandınız.",
-                score: "95% TELAFFUZ SKORU"
+                aiFeedback: "'shrink-wrapped' ve 'packing list' ifadelerini depo operasyon diline tam uygun kullandınız.",
+                score: "%95 BAŞARI"
             },
             {
-                speakerEmoji: "👮",
                 speakerName: "Rotterdam Gümrük Memuru (Orta)",
                 speakerText: "Hello agent, please confirm if the cargo manifest matches the CMR Waybill description?",
                 userText: "Yes officer, the cargo details align perfectly with the documents. The transit is customs approved.",
-                aiFeedback: "Harika! 'align perfectly' ve 'customs approved' kalıplarını gümrük bağlamında kusursuz kullandınız.",
-                score: "94% TELAFFUZ SKORU"
+                aiFeedback: "'align perfectly' ve 'customs approved' kalıplarını gümrük bağlamında kusursuz kullandınız.",
+                score: "%94 BAŞARI"
             },
             {
-                speakerEmoji: "🚔",
                 speakerName: "Sınır Kontrol Müfettişi (Üst Seviye Kriz)",
                 speakerText: "Your customs bond seal number does not match the transit declaration sheet. We must hold the truck.",
                 userText: "There appears to be a clerical discrepancy on the seal log. I will coordinate with our customs broker to issue an amended T1 certificate immediately.",
-                aiFeedback: "Üst düzey kriz yönetimi! 'clerical discrepancy', 'customs broker' ve 'amended T1 certificate' ile bekleme riskini çözdünüz.",
-                score: "98% TELAFFUZ SKORU"
+                aiFeedback: "Üst düzey kriz yönetimi: 'clerical discrepancy' ve 'amended T1 certificate' ile bekleme riskini çözdünüz.",
+                score: "%98 BAŞARI"
             }
         ];
+
+        const STUDIO_LABELS = {
+            dash: 'Pano ve Kariyer Rütbesi',
+            words: 'SM-2 Akıllı Kelime Kartları',
+            story: '89 Sesli Çift Dilli Hikaye',
+            sim: 'Sesli AI ve Kurumsal Yazışma',
+            cert: 'Bulmaca ve Dijital Başarı Kartı'
+        };
 
         let currentWordIdx = 0;
         let currentStoryIdx = 0;
 
         function switchPreviewTab(tabId) {
-            ['dash', 'words', 'story', 'sim'].forEach(id => {
+            ['dash', 'words', 'story', 'sim', 'cert'].forEach(id => {
                 document.getElementById('view-' + id).classList.add('hidden');
                 const btn = document.getElementById('nav-btn-' + id);
-                btn.className = "w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white cursor-pointer";
+                btn.className = "w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer";
                 btn.setAttribute('aria-selected', 'false');
             });
 
             document.getElementById('view-' + tabId).classList.remove('hidden');
             const activeBtn = document.getElementById('nav-btn-' + tabId);
-            activeBtn.className = "w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-3 shrink-0 whitespace-nowrap bg-gradient-to-r from-orange-500/10 to-transparent border-l-2 border-orange-500 text-orange-400 cursor-pointer";
+            activeBtn.className = "w-auto lg:w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between gap-2 shrink-0 whitespace-nowrap bg-zinc-800 text-white cursor-pointer";
             activeBtn.setAttribute('aria-selected', 'true');
+            document.getElementById('studio-active-label').textContent = STUDIO_LABELS[tabId] || '';
         }
 
         function updatePreviewWord(idx) {
@@ -1315,8 +1470,8 @@
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById('word-selector-' + i);
                 btn.className = i === idx
-                    ? "px-3.5 py-2.5 rounded-xl border text-xs font-black transition-all bg-orange-500/10 border-orange-500 text-orange-400 flex items-center justify-between cursor-pointer"
-                    : "px-3.5 py-2.5 rounded-xl border text-xs font-black text-zinc-400 hover:text-white transition-all bg-zinc-900/60 border-zinc-800 flex items-center justify-between cursor-pointer";
+                    ? "px-4 py-3 rounded-xl border text-left text-xs font-semibold transition-colors bg-zinc-800 border-orange-500 text-white flex items-center justify-between cursor-pointer"
+                    : "px-4 py-3 rounded-xl border text-left text-xs font-medium text-zinc-400 hover:text-white transition-colors bg-obsidian-950 border-zinc-800 flex items-center justify-between cursor-pointer";
             }
         }
 
@@ -1349,8 +1504,8 @@
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById('story-btn-' + i);
                 btn.className = i === idx
-                    ? "px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500 text-emerald-400 text-[9px] font-black uppercase cursor-pointer"
-                    : "px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer";
+                    ? "px-2.5 py-1 rounded-md bg-zinc-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                    : "px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap";
             }
         }
 
@@ -1360,7 +1515,6 @@
 
         function updatePreviewScenario(idx) {
             const sc = PREVIEW_SCENARIOS_DATA[idx];
-            document.getElementById('sim-speaker-emoji').textContent = sc.speakerEmoji;
             document.getElementById('sim-speaker-name').textContent = sc.speakerName;
             document.getElementById('sim-speaker-text').textContent = '"' + sc.speakerText + '"';
             document.getElementById('sim-user-text').textContent = '"' + sc.userText + '"';
@@ -1370,9 +1524,42 @@
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById('scen-btn-' + i);
                 btn.className = i === idx
-                    ? "px-2.5 py-1 rounded bg-sky-500/10 border border-sky-500 text-sky-400 text-[9px] font-black uppercase cursor-pointer"
-                    : "px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 text-[9px] font-black uppercase cursor-pointer";
+                    ? "px-2.5 py-1 rounded-md bg-zinc-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                    : "px-2.5 py-1 rounded-md text-zinc-400 text-[11px] font-medium cursor-pointer whitespace-nowrap";
             }
+        }
+
+        let selectedMatchPair = null;
+        let selectedMatchEl = null;
+        function demoMatchPair(el, key) {
+            if (el.dataset.matched === 'true') return;
+            const status = document.getElementById('match-status-text');
+            if (!selectedMatchEl) {
+                selectedMatchPair = key;
+                selectedMatchEl = el;
+                el.classList.add('border-orange-500');
+                status.textContent = 'Karşılığını seçin';
+                return;
+            }
+            if (selectedMatchEl === el) {
+                el.classList.remove('border-orange-500');
+                selectedMatchEl = null;
+                selectedMatchPair = null;
+                status.textContent = 'Bir çift seçin';
+                return;
+            }
+            if (selectedMatchPair === key) {
+                el.dataset.matched = 'true';
+                selectedMatchEl.dataset.matched = 'true';
+                el.className = "px-3 py-2.5 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-300 text-left font-semibold cursor-default";
+                selectedMatchEl.className = "px-3 py-2.5 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-300 text-left font-semibold cursor-default";
+                status.textContent = 'Doğru eşleşme';
+            } else {
+                selectedMatchEl.classList.remove('border-orange-500');
+                status.textContent = 'Tekrar deneyin';
+            }
+            selectedMatchEl = null;
+            selectedMatchPair = null;
         }
 
         function toggleFaq(idx) {
@@ -1380,7 +1567,7 @@
             const icon = document.getElementById('faq-icon-' + idx);
             if (content.classList.contains('hidden')) {
                 content.classList.remove('hidden');
-                icon.textContent = '×';
+                icon.textContent = '−';
                 icon.classList.add('text-orange-500');
             } else {
                 content.classList.add('hidden');
@@ -1392,38 +1579,11 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js', { scope: './' })
-                    .catch(err => console.error('Service Worker kaydı başarısız:', err));
+                    .catch(() => {});
             });
         }
 
-        let deferredPrompt;
-        const installBanner = document.getElementById('pwa-install-banner');
-        const installBtn = document.getElementById('pwa-install-btn');
-        const closeBtn = document.getElementById('pwa-close-btn');
-
-        if (localStorage.getItem('pwa_banner_closed') === 'true') {
-            installBanner.classList.add('hidden');
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            if (localStorage.getItem('pwa_banner_closed') !== 'true') {
-                installBanner.classList.remove('hidden');
-            }
-        });
-
-        installBtn.addEventListener('click', async () => {
-            window.location.href = 'https://lojilngo.onrender.com/?source=pwa';
-        });
-
-        closeBtn.addEventListener('click', () => {
-            installBanner.classList.add('hidden');
-            localStorage.setItem('pwa_banner_closed', 'true');
-        });
-
         if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-            installBanner.classList.add('hidden');
             window.location.replace('https://lojilngo.onrender.com/?source=pwa');
         }
     </script>
