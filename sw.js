@@ -1,22 +1,15 @@
-const CACHE_NAME = 'lojilingo-v1.0.0';
+const CACHE_NAME = 'lojilingo-gh-v1.1.0';
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/github-landing.html',
-  '/manifest.json',
-  '/favicon.svg',
-  '/favicon.ico',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/maskable-icon-512x512.png'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 // 1. Kurulum (Install) - Statik Varlıkları Önbelleğe Al
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); // Yeni Service Worker'ı hemen aktif et
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Statik varlıklar önbelleğe alınıyor...');
       return cache.addAll(STATIC_ASSETS);
     })
   );
@@ -29,18 +22,20 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cache) => {
           if (cache !== CACHE_NAME) {
-            console.log('[Service Worker] Eski önbellek temizlendi:', cache);
             return caches.delete(cache);
           }
         })
       );
-    }).then(() => self.clients.claim()) // Tüm sekmeleri anında devral
+    }).then(() => self.clients.claim())
   );
 });
 
-// 3. İstek Yakalama (Fetch) - Ağ Öncelikli ve Önbellek Korumalı (Network First + Fallback)
+// 3. İstek Yakalama (Fetch) - Ağ Öncelikli ve Önbellek Korumalı
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
@@ -59,7 +54,7 @@ self.addEventListener('fetch', (event) => {
             return cachedResponse;
           }
           if (event.request.mode === 'navigate') {
-            return caches.match('/index.html') || caches.match('/');
+            return caches.match('./index.html') || caches.match('./');
           }
         });
       })
