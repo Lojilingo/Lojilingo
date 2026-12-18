@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lojilingo.github.io/Lojilingo/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://lojilngo.onrender.com/pwa-512x512.png</image:loc>
-      <image:title>Lojilingo - Lojistik İngilizcesi ve Yapay Zeka Akademisi</image:title>
+      <image:title>Lojilingo - Lojistik Sektörüne Özel İngilizce Eğitim ve Yapay Zeka Akademisi</image:title>
     </image:image>
   </url>
 </urlset>
