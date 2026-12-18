@@ -1,10 +1,11 @@
 {
-  "name": "Lojilingo - Lojistik İngilizcesi Akademi",
+  "name": "Lojilingo - Lojistik İngilizcesi Akademisi",
   "short_name": "Lojilingo",
-  "description": "Profesyonel Lojistik İngilizcesi, Kelime tekrarları, Bulmaca ve Sınav Gümrük Yazışmaları ve Yapay Zeka Destekli Konuşma Akademisi",
-  "id": "https://lojilngo.onrender.com//?source=pwa",
-  "start_url": "https://lojilngo.onrender.com//?source=pwa",
-  "scope": "/",
+  "description": "Profesyonel Lojistik İngilizcesi, SM-2 Kelime Tekrarları, Sesli Hikayeler, Gümrük Yazışmaları ve Yapay Zeka Destekli Konuşma Simülatörü",
+  "id": "/Lojilingo/",
+  "start_url": "/Lojilingo/?source=pwa",
+  "scope": "/Lojilingo/",
+  "lang": "tr",
   "display": "standalone",
   "display_override": ["standalone", "window-controls-overlay"],
   "orientation": "portrait-primary",
@@ -13,19 +14,19 @@
   "categories": ["education", "business", "productivity"],
   "icons": [
     {
-      "src": "https://lojilngo.onrender.com//pwa-192x192.png",
+      "src": "https://lojilngo.onrender.com/pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://lojilngo.onrender.com//pwa-512x512.png",
+      "src": "https://lojilngo.onrender.com/pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://lojilngo.onrender.com//maskable-icon-512x512.png",
+      "src": "https://lojilngo.onrender.com/maskable-icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -33,18 +34,30 @@
   ],
   "shortcuts": [
     {
-      "name": "Konuşma Simülatörü",
+      "name": "Arayüz Simülatörü",
       "short_name": "Simülatör",
-      "description": "Sesli Yapay Zeka Konuşma Pratiği",
-      "url": "https://lojilngo.onrender.com//#interaktif-sim",
-      "icons": [{ "src": "https://lojilngo.onrender.com//pwa-192x192.png", "sizes": "192x192" }]
+      "description": "Sesli Yapay Zeka Konuşma Pratiği Önizleme",
+      "url": "/Lojilingo/#interaktif-sim",
+      "icons": [
+        {
+          "src": "https://lojilngo.onrender.com/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "name": "Kelime Kartları",
-      "short_name": "Kelimeler",
-      "description": "SM-2 Akıllı Lojistik Kelimeleri",
-      "url": "https://lojilngo.onrender.com//#faydalar",
-      "icons": [{ "src": "https://lojilngo.onrender.com//pwa-192x192.png", "sizes": "192x192" }]
+      "name": "Eğitim Modülleri",
+      "short_name": "Modüller",
+      "description": "SM-2 Kelime Kartları ve Lojistik Modülleri",
+      "url": "/Lojilingo/#faydalar",
+      "icons": [
+        {
+          "src": "https://lojilngo.onrender.com/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
