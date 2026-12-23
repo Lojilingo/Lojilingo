@@ -3,12 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lojilingo.github.io/Lojilingo/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://lojilingo.github.io/Lojilingo/assets/hero-logistics-world.jpg</image:loc>
       <image:title>Lojilingo 3D Lojistik Dünyası – Lojistik İngilizcesi Eğitim Platformu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lojilingo.github.io/Lojilingo/assets/road-freight.jpg</image:loc>
+      <image:title>Karayolu Taşımacılığı ve CMR Lojistik İngilizcesi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lojilingo.github.io/Lojilingo/assets/maritime-port.jpg</image:loc>
+      <image:title>Denizyolu Taşımacılığı, Konşimento ve Liman İngilizcesi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lojilingo.github.io/Lojilingo/assets/air-cargo.jpg</image:loc>
+      <image:title>Havayolu Kargo Taşımacılığı ve AWB İngilizcesi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lojilingo.github.io/Lojilingo/assets/warehouse-customs.jpg</image:loc>
+      <image:title>Depo Operasyonu ve Gümrük İşlemleri İngilizcesi</image:title>
     </image:image>
   </url>
 </urlset>
