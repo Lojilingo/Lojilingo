@@ -6,7 +6,7 @@
     <title>Lojilingo – Lojistik Dünyasını Keşfederek İngilizce Öğren</title>
 
     <!-- Primary SEO Meta Tags -->
-    <meta name="description" content="Lojistik, dış ticaret, taşımacılık ve gümrük dünyasına özel hazırlanmış %100 ücretsiz İngilizce eğitim platformu. 3D lojistik dünyası, 9 eğitim modülü, 89 sesli hikâye ve yapay zeka konuşma simülatörü.">
+    <meta name="description" content="Lojistik, gümrük ve dış ticaret için %100 ücretsiz İngilizce eğitim platformu. 9 modül, SM-2 kartları, 89 sesli hikâye ve konuşma simülatörüyle hemen başla.">
     <meta name="keywords" content="lojistik ingilizcesi, ücretsiz lojistik eğitimi, gümrük ingilizcesi, dış ticaret ingilizcesi, yeni mezun lojistik, profesyonel lojistik ingilizcesi, demurrage, incoterms 2020, cmr belgesi, bill of lading, sm-2 kelime kartları, sesli ingilizce hikayeler, lojilingo">
     <meta name="author" content="Lojilingo">
     <meta name="theme-color" content="#0f172a">
@@ -97,6 +97,11 @@
           "isPartOf": { "@id": "https://lojilingo.github.io/Lojilingo/#website" },
           "about": { "@id": "https://lojilingo.github.io/Lojilingo/#course" },
           "inLanguage": "tr",
+          "dateModified": "2026-12-22",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://lojilingo.github.io/Lojilingo/assets/hero-logistics-world.jpg"
+          },
           "description": "Öğrenciler, yeni mezunlar ve lojistik profesyonelleri için Pano, Kelimeler, 89 Hikâye, Yazışma, Simülatör, Pratik Yap, Bulmaca, Sınav Modu ve Yönetici modüllerini sunan ücretsiz akademi."
         },
         {
@@ -123,6 +128,8 @@
           "operatingSystem": "Android, iOS, Windows, macOS, All",
           "browserRequirements": "Requires JavaScript",
           "inLanguage": "tr",
+          "description": "Lojistik, gümrük ve dış ticaret için 9 modüllü, SM-2 kelime kartlı, 89 sesli kitaplı ve yapay zeka konuşma simülatörlü ücretsiz İngilizce eğitim uygulaması.",
+          "image": "https://lojilingo.github.io/Lojilingo/assets/hero-logistics-world.jpg",
           "featureList": [
             "01 · Pano: XP, öğrenme serisi, gelişim ve seviye takibi",
             "02 · Kelimeler: Sektörel kelimeler ve SM-2 tekrar sistemi",
@@ -147,7 +154,19 @@
           "name": "Lojistik ve Dış Ticaret İngilizcesi Eğitim Programı",
           "courseCode": "LOJI-2026",
           "description": "Yeni mezunlardan deneyimli sektör profesyonellerine kadar ücretsiz erişimli 9 modüllü lojistik İngilizcesi eğitim programı.",
+          "inLanguage": "tr",
+          "isAccessibleForFree": true,
           "provider": { "@id": "https://lojilingo.github.io/Lojilingo/#organization" },
+          "offers": [
+            {
+              "@type": "Offer",
+              "category": "Free",
+              "price": 0,
+              "priceCurrency": "TRY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://lojilngo.onrender.com/"
+            }
+          ],
           "audience": {
             "@type": "EducationalAudience",
             "educationalRole": "Öğrenciler, yeni mezunlar, ithalat ve ihracat uzmanları, lojistik operasyon ekipleri ve sektör profesyonelleri"
@@ -1044,7 +1063,7 @@
 
                     <div class="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200">
                         <div>
-                            <button type="button" onclick="toggleFaq(0)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <button type="button" id="faq-btn-0" onclick="toggleFaq(0)" aria-expanded="false" aria-controls="faq-content-0" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
                                 <span class="text-sm sm:text-base font-semibold text-navy-900 group-hover:text-orange-600 transition-colors">Lojilingo gerçekten %100 ücretsiz mi?</span>
                                 <span id="faq-icon-0" class="font-mono text-lg text-slate-400 shrink-0">+</span>
                             </button>
@@ -1056,7 +1075,7 @@
                         </div>
 
                         <div>
-                            <button type="button" onclick="toggleFaq(1)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <button type="button" id="faq-btn-1" onclick="toggleFaq(1)" aria-expanded="false" aria-controls="faq-content-1" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
                                 <span class="text-sm sm:text-base font-semibold text-navy-900 group-hover:text-orange-600 transition-colors">Yeni mezunum ya da aktif çalışıyorum; seviyeme uygun mu?</span>
                                 <span id="faq-icon-1" class="font-mono text-lg text-slate-400 shrink-0">+</span>
                             </button>
@@ -1068,7 +1087,7 @@
                         </div>
 
                         <div>
-                            <button type="button" onclick="toggleFaq(2)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <button type="button" id="faq-btn-2" onclick="toggleFaq(2)" aria-expanded="false" aria-controls="faq-content-2" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
                                 <span class="text-sm sm:text-base font-semibold text-navy-900 group-hover:text-orange-600 transition-colors">Uygulamada kaç modül ve kitap yer alıyor?</span>
                                 <span id="faq-icon-2" class="font-mono text-lg text-slate-400 shrink-0">+</span>
                             </button>
@@ -1080,7 +1099,7 @@
                         </div>
 
                         <div>
-                            <button type="button" onclick="toggleFaq(3)" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <button type="button" id="faq-btn-3" onclick="toggleFaq(3)" aria-expanded="false" aria-controls="faq-content-3" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
                                 <span class="text-sm sm:text-base font-semibold text-navy-900 group-hover:text-orange-600 transition-colors">Telefonuma mobil uygulama gibi yükleyebilir miyim?</span>
                                 <span id="faq-icon-3" class="font-mono text-lg text-slate-400 shrink-0">+</span>
                             </button>
@@ -1361,14 +1380,17 @@
         function toggleFaq(idx) {
             const content = document.getElementById('faq-content-' + idx);
             const icon = document.getElementById('faq-icon-' + idx);
+            const btn = document.getElementById('faq-btn-' + idx);
             if (content.classList.contains('hidden')) {
                 content.classList.remove('hidden');
                 icon.textContent = '−';
                 icon.classList.add('text-orange-600');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
             } else {
                 content.classList.add('hidden');
                 icon.textContent = '+';
                 icon.classList.remove('text-orange-600');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
             }
         }
 
