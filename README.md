@@ -24,4 +24,5 @@ Bu klasördeki tüm dosyaları (özellikle `index.html`, `sitemap.xml` ve içind
 6. **Pratik Yap (`practice`)** – Dinleme, telaffuz ve sesli tekrar.
 7. **Bulmaca (`match`)** – Kelime ve terim eşleştirme alıştırmaları.
 8. **Sınav Modu (`quiz`)** – Bilgi ölçümü ve indirilebilir dijital başarı kartları.
-9. **Yönetici (`admin`)** – Kullanıcı ve eğitim süreçlerinin yönetimi.
+
+
